@@ -1,0 +1,659 @@
+
+.midad-ai-page {
+    height: calc(100vh - 80px);
+    min-height: 500px;
+    display: flex;
+    flex-direction: column;
+    background-color: #fff;
+    border: 1px solid #e8eeeb;
+    border-radius: 16px;
+    overflow: hidden;
+    direction: rtl;
+}
+
+/* Header */
+
+.midad-ai-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 24px;
+    border-bottom: 1px solid #edf0ee;
+    background-color: #fff;
+}
+
+.midad-ai-header-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.midad-ai-logo {
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #397b69;
+    background-color: #eaf3ef;
+    border-radius: 14px;
+}
+
+.midad-ai-header h2 {
+    margin: 0 0 5px;
+    font-size: 19px;
+    color: #263b33;
+}
+
+.midad-ai-header p {
+    margin: 0;
+    font-size: 13px;
+    color: #89958f;
+}
+
+.midad-ai-clear-btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 14px;
+    border: 1px solid #e7ece9;
+    border-radius: 9px;
+    background-color: #fff;
+    color: #66756d;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.midad-ai-clear-btn:hover:not(:disabled) {
+    color: #397b69;
+    background-color: #f1f7f4;
+    border-color: #cdded5;
+}
+
+.midad-ai-clear-btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+/* Chat Area */
+
+.midad-ai-chat {
+    flex: 1;
+    overflow-y: auto;
+    padding: 30px 8%;
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+    background-color: #fafcfb;
+}
+
+.midad-ai-chat::-webkit-scrollbar {
+    width: 6px;
+}
+
+.midad-ai-chat::-webkit-scrollbar-thumb {
+    background-color: #dce6e0;
+    border-radius: 10px;
+}
+
+/* Welcome */
+
+.midad-ai-welcome {
+    margin: auto;
+    max-width: 550px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.midad-ai-welcome-icon {
+    width: 75px;
+    height: 75px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #397b69;
+    background-color: #eaf3ef;
+    border-radius: 24px;
+    margin-bottom: 20px;
+}
+
+.midad-ai-welcome h2 {
+    color: #294b3e;
+    font-size: 24px;
+    margin: 0 0 12px;
+}
+
+.midad-ai-welcome > p {
+    color: #7e8b84;
+    line-height: 1.9;
+    font-size: 15px;
+    margin: 0;
+}
+
+.midad-ai-suggestions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 28px;
+}
+
+.midad-ai-suggestion {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 15px;
+    background-color: #fff;
+    border: 1px solid #e5ede8;
+    border-radius: 10px;
+    color: #557266;
+    font-size: 13px;
+}
+
+/* Messages */
+
+.midad-ai-message {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    max-width: 85%;
+}
+
+.midad-ai-message.user {
+    align-self: flex-start;
+}
+
+.midad-ai-message.assistant {
+    align-self: flex-end;
+}
+
+.midad-ai-message-avatar {
+    flex-shrink: 0;
+    width: 38px;
+    height: 38px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    background-color: #eaf3ef;
+    color: #397b69;
+}
+
+.midad-ai-message.user .midad-ai-message-avatar {
+    background-color: #e9edf5;
+    color: #64748b;
+}
+
+.midad-ai-message-content {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.midad-ai-message-name {
+    font-size: 12px;
+    color: #8b9991;
+}
+
+.midad-ai-message-text {
+    padding: 13px 17px;
+    background-color: #fff;
+    border: 1px solid #e7ede9;
+    border-radius: 14px 3px 14px 14px;
+    color: #35483e;
+    font-size: 14px;
+    line-height: 1.9;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.midad-ai-message.user .midad-ai-message-text {
+    background-color: #397b69;
+    color: #fff;
+    border: none;
+    border-radius: 3px 14px 14px 14px;
+}
+
+/* Loading */
+
+.midad-ai-loading {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    padding: 16px;
+    background-color: #fff;
+    border: 1px solid #e7ede9;
+    border-radius: 12px;
+}
+
+.midad-ai-loading span {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background-color: #397b69;
+    animation: midad-ai-bounce 1s infinite;
+}
+
+.midad-ai-loading span:nth-child(2) {
+    animation-delay: 0.15s;
+}
+
+.midad-ai-loading span:nth-child(3) {
+    animation-delay: 0.3s;
+}
+
+@keyframes midad-ai-bounce {
+    0%, 60%, 100% {
+        transform: translateY(0);
+        opacity: 0.5;
+    }
+
+    30% {
+        transform: translateY(-6px);
+        opacity: 1;
+    }
+}
+
+/* Error */
+
+.midad-ai-error {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    align-self: center;
+    padding: 12px 16px;
+    background-color: #fff1f0;
+    color: #c2413b;
+    border-radius: 10px;
+    font-size: 13px;
+}
+
+/* Input */
+
+.midad-ai-input-area {
+    padding: 18px 8% 12px;
+    background-color: #fff;
+    border-top: 1px solid #edf0ee;
+}
+
+.midad-ai-input-box {
+    display: flex;
+    align-items: flex-end;
+    gap: 12px;
+    padding: 10px 12px;
+    border: 1px solid #dfe8e2;
+    border-radius: 14px;
+    background-color: #fafcfb;
+    transition: 0.2s;
+}
+
+.midad-ai-input-box:focus-within {
+    border-color: #397b69;
+    box-shadow: 0 0 0 3px rgba(57, 123, 105, 0.08);
+}
+
+.midad-ai-input-box textarea {
+    flex: 1;
+    min-width: 0;
+    min-height: 42px;
+    max-height: 130px;
+    resize: vertical;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: #35483e;
+    font-family: inherit;
+    font-size: 14px;
+    line-height: 1.7;
+    padding: 9px 5px;
+}
+
+.midad-ai-input-box textarea::placeholder {
+    color: #a0aaa4;
+}
+
+.midad-ai-send-btn {
+    width: 43px;
+    height: 43px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    border-radius: 11px;
+    background-color: #397b69;
+    color: #fff;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.midad-ai-send-btn:hover:not(:disabled) {
+    background-color: #2d6656;
+}
+
+.midad-ai-send-btn:disabled {
+    background-color: #b8ccc3;
+    cursor: not-allowed;
+}
+
+.midad-ai-disclaimer {
+    text-align: center;
+    margin: 10px 0 0;
+    color: #a0aaa4;
+    font-size: 11px;
+}
+
+/* Responsive */
+
+@media (max-width: 768px) {
+
+    .midad-ai-page {
+        height: calc(100dvh - 70px);
+        min-height: 450px;
+        border-radius: 10px;
+    }
+
+    .midad-ai-header {
+        padding: 14px;
+    }
+
+    .midad-ai-header h2 {
+        font-size: 17px;
+    }
+
+    .midad-ai-clear-btn {
+        padding: 9px;
+    }
+
+    .midad-ai-clear-btn span {
+        display: none;
+    }
+
+    .midad-ai-chat {
+        padding: 25px 14px;
+        gap: 22px;
+    }
+
+    .midad-ai-message {
+        max-width: 95%;
+    }
+
+    .midad-ai-welcome h2 {
+        font-size: 21px;
+    }
+
+    .midad-ai-suggestion {
+        font-size: 12px;
+        padding: 10px;
+    }
+
+    .midad-ai-input-area {
+        padding: 12px 12px 10px;
+    }
+
+}
+
+
+/* Image Upload Button */
+
+.midad-ai-image-btn {
+    width: 43px;
+    height: 43px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    border-radius: 11px;
+    background-color: #eaf3ef;
+    color: #397b69;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.midad-ai-image-btn:hover:not(:disabled) {
+    background-color: #dcebe3;
+}
+
+.midad-ai-image-btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+/* Selected Images */
+
+.midad-ai-selected-images {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.midad-ai-selected-image {
+    width: 75px;
+    height: 75px;
+    position: relative;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid #dce6e0;
+}
+
+.midad-ai-selected-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.midad-ai-selected-image button {
+    position: absolute;
+    top: 4px;
+    left: 4px;
+    width: 23px;
+    height: 23px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    border-radius: 50%;
+    background-color: rgba(0, 0, 0, 0.65);
+    color: white;
+    cursor: pointer;
+}
+
+/* Sent Images */
+
+.midad-ai-sent-images {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 10px;
+}
+
+.midad-ai-sent-images img {
+    width: 150px;
+    max-width: 100%;
+    max-height: 180px;
+    object-fit: contain;
+    border-radius: 9px;
+    background-color: rgba(0, 0, 0, 0.04);
+}
+
+.midad-ai-message.user .midad-ai-sent-images img {
+    background-color: rgba(255, 255, 255, 0.15);
+}
+
+
+/* Markdown Content */
+
+.midad-ai-message-text {
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+}
+
+.midad-ai-message-text h1,
+.midad-ai-message-text h2,
+.midad-ai-message-text h3 {
+    margin: 20px 0 10px;
+    font-weight: 700;
+}
+
+.midad-ai-message-text p {
+    margin: 10px 0;
+}
+
+.midad-ai-message-text ul,
+.midad-ai-message-text ol {
+    padding-right: 25px;
+    margin: 12px 0;
+}
+
+.midad-ai-message-text li {
+    margin: 6px 0;
+}
+
+.midad-ai-message-text strong {
+    font-weight: 700;
+}
+
+/* Code Blocks */
+
+.midad-ai-message-text pre {
+    direction: ltr;
+    text-align: left;
+    background: #1e293b;
+    color: #f8fafc;
+    padding: 16px;
+    border-radius: 10px;
+    overflow-x: auto;
+    margin: 14px 0;
+}
+
+.midad-ai-message-text pre code {
+    font-family: monospace;
+    background: none;
+    color: inherit;
+    padding: 0;
+}
+
+/* Inline Code */
+
+.midad-ai-message-text :not(pre) > code {
+    direction: ltr;
+    display: inline-block;
+    background: #e8edf2;
+    padding: 2px 6px;
+    border-radius: 5px;
+    color: #be185d;
+    font-family: monospace;
+}
+
+/* Blockquotes */
+
+.midad-ai-message-text blockquote {
+    border-right: 3px solid #16a34a;
+    padding-right: 12px;
+    margin: 14px 0;
+    color: #64748b;
+}
+
+/* Tables */
+
+.midad-ai-message-text table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 15px 0;
+    display: block;
+    overflow-x: auto;
+}
+
+.midad-ai-message-text th,
+.midad-ai-message-text td {
+    border: 1px solid #dce4e8;
+    padding: 9px 12px;
+    text-align: right;
+}
+
+.midad-ai-message-text th {
+    background: #f1f5f9;
+}
+
+/* Math Equations */
+
+.midad-ai-message-text .katex-display {
+    direction: ltr;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 10px 0;
+    margin: 15px 0;
+}
+
+.midad-ai-message-text .katex {
+    font-size: 1.1em;
+}
+
+/* Message Container */
+.midad-ai-message-text {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    overflow-wrap: anywhere;
+    word-break: normal;
+}
+
+/* All Elements */
+.midad-ai-message-text * {
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+/* Code Blocks */
+.midad-ai-message-text pre {
+    max-width: 100%;
+    width: 100%;
+    overflow-x: auto;
+    white-space: pre;
+}
+
+/* Tables */
+.midad-ai-message-text table {
+    max-width: 100%;
+    width: 100%;
+    display: block;
+    overflow-x: auto;
+}
+
+/* Math Equations */
+.midad-ai-message-text .katex-display {
+    max-width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+}
+
+/* Images */
+.midad-ai-message-text img {
+    max-width: 100%;
+    height: auto;
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+    .midad-ai-message-text {
+        font-size: 14px;
+    }
+
+    .midad-ai-message-text pre {
+        font-size: 12px;
+        padding: 10px;
+    }
+
+    .midad-ai-message-text table {
+        font-size: 12px;
+    }
+
+    .midad-ai-message-text .katex {
+        font-size: 0.95em;
+    }
+}

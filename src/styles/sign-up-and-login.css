@@ -1,0 +1,300 @@
+:root {
+    --primary-blue: #0f3460;
+    --secondary-blue: #1a5b92;
+    --accent-orange: #f39c12;
+    --accent-gold: #e67e22;
+    --bg-light: #f8f9fa;
+    --text-dark: #2c3e50;
+    --text-muted: #6c757d;
+    --white: #ffffff;
+    --shadow: 0 10px 30px rgba(15, 52, 96, 0.08);
+}
+
+
+.sign-up-page {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #e0eafc 0%, #cfdef3 100%);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    overflow-x: hidden;
+    position: relative;
+    direction: rtl; /* مهم للغة العربية */
+}
+
+
+
+
+
+/* الحاوية الرئيسية */
+.sign-up-container {
+    position: relative;
+    z-index: 1;
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    border-radius: 24px;
+    box-shadow: var(--shadow);
+    width: 100%;
+    max-width: 480px;
+    padding: 40px;
+    animation: slideUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    opacity: 0;
+    transform: translateY(30px);
+}
+
+@keyframes slideUp {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* الشعار */
+.logo-container {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.logo-container img {
+    max-width: 180px;
+    height: auto;
+    animation: pulse 3s infinite ease-in-out;
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+}
+
+/* العناوين */
+.sign-up-container h2 {
+    color: var(--primary-blue);
+    text-align: center;
+    font-size: 1.8rem;
+    margin-bottom: 8px;
+    font-weight: 700;
+}
+
+.subtitle {
+    text-align: center;
+    color: var(--text-muted);
+    margin-bottom: 30px;
+    font-size: 0.95rem;
+}
+
+/* رفع الصورة الرمزية */
+.avatar-upload {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 25px;
+    position: relative;
+}
+
+.avatar-preview {
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    border: 3px dashed var(--accent-orange);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    background: var(--white);
+    overflow: hidden;
+    position: relative;
+}
+
+.avatar-preview:hover {
+    border-color: var(--primary-blue);
+    transform: scale(1.05);
+    box-shadow: 0 0 15px rgba(243, 156, 18, 0.3);
+}
+
+.avatar-preview svg {
+    width: 30px;
+    height: 30px;
+    fill: var(--accent-orange);
+    transition: fill 0.3s ease;
+}
+
+.avatar-preview:hover svg {
+    fill: var(--primary-blue);
+}
+
+.avatar-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.avatar-upload input[type="file"] {
+    display: none;
+}
+
+/* حقول الإدخال */
+.input-group {
+    position: relative;
+    margin-bottom: 20px;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 15px 45px !important;
+    border: 2px solid #e1e5eb;
+    border-radius: 12px;
+    font-size: 1rem;
+    color: var(--text-dark);
+    background: var(--white);
+    transition: all 0.3s ease;
+    outline: none;
+    direction: rtl;
+}
+
+.input-group input:focus {
+    border-color: var(--secondary-blue);
+    box-shadow: 0 0 0 4px rgba(26, 91, 146, 0.1);
+}
+
+.input-group input::placeholder {
+    color: #a0aab5;
+}
+
+/* أيقونات الحقول */
+.input-icon {
+    position: absolute;
+    right: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 20px;
+    height: 20px;
+    fill: #a0aab5;
+    transition: fill 0.3s ease;
+    pointer-events: none;
+}
+
+.input-group input:focus ~ .input-icon {
+    fill: var(--secondary-blue);
+}
+
+/* زر التسجيل */
+.submit-btn {
+    width: 100%;
+    padding: 16px;
+    background: linear-gradient(135deg, var(--primary-blue) 0%, var(--secondary-blue) 100%);
+    color: var(--white);
+    border: none;
+    border-radius: 12px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+    margin-top: 10px;
+    box-shadow: 0 4px 15px rgba(15, 52, 96, 0.2);
+    font-family: inherit;
+}
+
+.submit-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(15, 52, 96, 0.3);
+    background: linear-gradient(135deg, var(--accent-orange) 0%, var(--accent-gold) 100%);
+}
+
+.submit-btn:active {
+    transform: translateY(0);
+}
+
+/* تأثير اللمعان على الزر */
+.submit-btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+    transition: left 0.5s ease;
+}
+
+.submit-btn:hover::before {
+    left: 100%;
+}
+
+/* رابط تسجيل الدخول */
+.login-link {
+    text-align: center;
+    margin-top: 25px;
+    font-size: 0.9rem;
+    color: var(--text-muted);
+}
+
+.login-link a {
+    color: var(--secondary-blue);
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.3s ease;
+    position: relative;
+}
+
+.login-link a::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: var(--accent-orange);
+    transition: width 0.3s ease;
+}
+
+.login-link a:hover {
+    color: var(--accent-orange);
+}
+
+.login-link a:hover::after {
+    width: 100%;
+}
+
+.error-message {
+    background-color: #fee2e2;
+    color: #dc2626;
+    border: 1px solid #fecaca;
+    border-radius: 8px;
+    padding: 10px 14px;
+    margin-bottom: 16px;
+    font-size: 14px;
+    font-weight: 500;
+    text-align: right;
+    direction: rtl;
+    animation: slideIn 0.3s ease-out;
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* التجاوب مع الشاشات الصغيرة */
+@media (max-width: 480px) {
+    .sign-up-container {
+        padding: 30px 20px;
+    }
+    .sign-up-container h2 {
+        font-size: 1.5rem;
+    }
+    .logo-container img {
+        max-width: 140px;
+    }
+}

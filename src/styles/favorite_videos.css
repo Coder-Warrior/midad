@@ -1,0 +1,94 @@
+.favorite-videos-page {
+    width: 100%;
+    padding: 30px 5%;
+    direction: rtl;
+}
+
+.favorite-videos-header {
+    margin-bottom: 30px;
+}
+
+.favorite-videos-header h2 {
+    color: #263c35;
+    font-size: 25px;
+    margin-bottom: 8px;
+}
+
+.favorite-videos-header p {
+    color: #888;
+    font-size: 14px;
+}
+
+.favorite-videos-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+    gap: 25px;
+}
+
+.favorite-videos-loading,
+.favorite-videos-empty {
+    text-align: center;
+    padding: 70px 20px;
+    color: #777;
+}
+
+.favorite-videos-empty h3 {
+    color: #333;
+    margin-bottom: 10px;
+}
+
+.favorite-videos-error {
+    background: #fff0f0;
+    color: #c0392b;
+    padding: 12px 16px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+}
+
+.video-info {
+    position: relative;
+}
+
+.video-favorite-button {
+    border: none;
+    background: transparent;
+    color: #e0a800;
+    font-size: 23px;
+    cursor: pointer;
+    padding: 5px;
+    transition: transform 0.2s;
+}
+
+.video-favorite-button:hover {
+    transform: scale(1.15);
+}
+
+.video-favorite-button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.creator-avatar-placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #e8efec;
+    color: #397b69;
+    border-radius: 50%;
+    font-weight: bold;
+}
+
+@media (max-width: 600px) {
+    .favorite-videos-page {
+        padding: 20px 4%;
+    }
+
+    .favorite-videos-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .favorite-videos-header h2 {
+        font-size: 21px;
+    }
+}

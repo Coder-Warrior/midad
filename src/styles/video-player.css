@@ -1,0 +1,288 @@
+:root {
+    --primary-blue: #0f3460;
+    --secondary-blue: #1a5b92;
+    --accent-orange: #f39c12;
+    --accent-gold: #e67e22;
+    --bg-light: #f8f9fa;
+    --text-dark: #2c3e50;
+    --text-muted: #6c757d;
+    --white: #ffffff;
+    --shadow: 0 10px 30px rgba(15, 52, 96, 0.08);
+}
+
+.video-controls,
+.video-controls-center,
+.media-status-announcer,
+.media-buffering-indicator,
+.video-status-indicators {
+    display: none !important;
+}
+
+button {
+    background: none;
+    border: none;
+    padding: 0;
+    margin: 0;
+    font: inherit;
+    color: inherit;
+}
+
+.video-skin {
+    position: relative;
+    width: 50vw;
+    max-width: 100%;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+}
+
+.video-skin:fullscreen {
+    width: 100%;
+    height: 100%;
+    aspect-ratio: auto;
+    background: #000;
+}
+
+.video-skin:-webkit-full-screen {
+    width: 100%;
+    height: 100%;
+    background: #000;
+}
+
+.video-skin:fullscreen .intended-video,
+.video-skin:-webkit-full-screen .intended-video {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.intended-video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    position: relative;
+    z-index: 1;
+    display: block;
+}
+
+.player-controllers {
+    position: absolute;
+    bottom: 4px;
+    left: 6px;
+    gap: 10px;
+    z-index: 999;
+    color: white;
+    width: 100%;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.mute-button {
+    position: absolute;
+    bottom: 4px;
+    right: 60px;
+    transition: 0.3s ease,  0.3s ease;
+    background: transparent;
+    border: none;
+    color: var(--white);
+}
+
+.mute-button:hover {
+    cursor: pointer;
+    color: var(--accent-gold);
+    transform: scale(1.1);
+}
+
+.fullscreen-button {
+    position: absolute;
+    bottom: 4px;
+    right: 22px;
+    transition: 0.3s ease,  0.3s ease;
+    background: transparent;
+    border: none;
+    color: var(--white);
+}
+
+.fullscreen-button:hover {
+    cursor: pointer;
+    color: var(--accent-gold);
+    transform: scale(1.1);
+}
+
+.media-time-slider {
+    position: absolute;
+    bottom: 32px; /* فوق أزرار التحكم */
+    left: 6px;
+    right: 6px;
+    height: 20px;
+    display: flex;
+    align-items: center;
+    z-index: 999;
+    cursor: pointer;
+    touch-action: none;
+}
+
+.play-pause-button {
+    transition: 0.3s ease,  0.3s ease;
+}
+
+.play-pause-button:hover {
+    cursor: pointer;
+    color: var(--accent-gold);
+    transform: scale(1.1);
+}
+
+/* المسار الرمادي الكامل */
+.media-slider-track {
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: rgba(255, 255, 255, 0.25);
+    border-radius: 9999px;
+    transition: height 150ms ease;
+    width: 98%;
+}
+
+/* عند التمرير فوق شريط التقدم، يزداد سمكه */
+.media-time-slider:hover .media-slider-track {
+    height: 6px;
+}
+
+/* شريط التخزين المؤقت (الجزء الفاتح) */
+.media-slider-buffer {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: var(--media-slider-buffer);
+    height: 100%;
+    background: rgba(255, 255, 255, 0.4);
+    border-radius: 9999px;
+}
+
+/* شريط التقدم المشغل (الجزء المميز) */
+.media-slider-fill {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: var(--media-slider-fill);
+    height: 100%;
+    background: var(--accent-orange);
+    border-radius: 9999px;
+    transition: background 0.2s ease;
+}
+
+/* عند السحب، يتغير لون شريط التقدم */
+.media-time-slider[data-dragging] .media-slider-fill {
+    background: var(--accent-gold);
+}
+
+.media-slider-thumb {
+    position: absolute;
+    left: var(--media-slider-fill);
+    width: 14px;
+    height: 14px;
+    background: var(--white);
+    border-radius: 50%;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
+    transform: translateX(-50%) scale(0);
+    transition: transform 150ms ease;
+    pointer-events: none;
+    z-index: 2;
+}
+
+/* عند التمرير أو السحب، تظهر النقطة */
+.media-time-slider:hover .media-slider-thumb,
+.media-time-slider[data-dragging] .media-slider-thumb {
+    transform: translateX(-50%) scale(1);
+}
+
+.media-time-slider[data-dragging] .media-slider-thumb {
+    transform: translateX(-50%) scale(1.15);
+    background: var(--accent-orange);
+}
+
+/* تلميح المعاينة عند تمرير المؤشر */
+.media-slider-value {
+    position: absolute;
+    bottom: 100%;
+    left: var(--media-slider-pointer);
+    padding: 3px 8px;
+    margin-bottom: 8px;
+    font-size: 11px;
+    color: var(--white);
+    white-space: nowrap;
+    pointer-events: none;
+    background: var(--primary-blue);
+    border-radius: 4px;
+    opacity: 0;
+    transform: translateX(-50%);
+    transition: opacity 150ms ease;
+}
+
+.media-time-slider[data-pointing] .media-slider-value {
+    opacity: 1;
+}
+
+/* ===== عرض الوقت (Time) ===== */
+.time-group {
+    position: absolute;
+    bottom: 4px;
+    left: 63px;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    color: var(--white);
+    font-size: 13px;
+    font-variant-numeric: tabular-nums;
+    z-index: 999;
+    pointer-events: none;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+}
+
+.time-group .time-separator {
+    opacity: 0.6;
+}
+
+.video-skin:hover .player-controllers {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* #error-dialog-popup-_r_0_ {
+    display: none;
+} */
+
+
+
+@media (max-width: 1032px) {
+    .player-controllers {
+    opacity: 1;
+    visibility: visible;
+    }
+}
+
+@media (max-width: 857px) {
+    .video-skin {
+        width: 60vw;
+    }
+}
+
+@media (max-width: 775px) {
+    .video-skin {
+        width: 97vw;
+    }
+}
+
+/* @media (max-width: 657px) {
+    .video-skin {
+        width: 70vw;
+    }
+}
+
+@media (max-width: 575px) {
+    .video-skin {
+        width: 100%;
+    }
+} */

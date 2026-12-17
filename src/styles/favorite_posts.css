@@ -1,0 +1,65 @@
+
+.favorite-posts-loading {
+    min-height: 300px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    color: #397b69;
+}
+
+.favorite-posts-loading p {
+    color: #87948e;
+    font-size: 14px;
+}
+
+.favorite-posts-message {
+    min-height: 270px;
+    padding: 35px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: 12px;
+    background: #fff;
+    border: 1px solid #e9efec;
+    border-radius: 18px;
+    color: #87948e;
+}
+
+.favorite-posts-message h3 {
+    color: #263b32;
+    font-size: 19px;
+    margin: 5px 0 0;
+}
+
+.favorite-posts-message p {
+    max-width: 400px;
+    font-size: 13px;
+    line-height: 1.9;
+    margin: 0;
+}
+
+.favorite-posts-empty-icon {
+    width: 68px;
+    height: 68px;
+    border-radius: 20px;
+    background: #edf6f1;
+    color: #397b69;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.favorite-posts-page .posts-feed {
+    padding-top: 25px;
+}
+
+@media (max-width: 600px) {
+    .favorite-posts-message {
+        min-height: 240px;
+        padding: 25px 18px;
+    }
+}

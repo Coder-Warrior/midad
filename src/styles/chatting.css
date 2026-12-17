@@ -1,0 +1,726 @@
+
+/* ========================================
+   Chatting Page
+======================================== */
+
+.chatting-page {
+    --primary: #397b69;
+    --primary-dark: #2d6657;
+    --primary-light: #eaf4f0;
+
+    --text: #293b34;
+    --muted: #929d97;
+    --border: #e9efeb;
+    --surface: #ffffff;
+    --background: #f7faf8;
+
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    min-height: 0;
+
+    display: flex;
+    flex-direction: column;
+
+    overflow: hidden;
+    box-sizing: border-box;
+
+    background: var(--surface);
+    color: var(--text);
+}
+
+/* ========================================
+   Header
+======================================== */
+
+.chatting-header {
+    min-height: 75px;
+    padding: 12px 25px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    flex-shrink: 0;
+    box-sizing: border-box;
+
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+}
+
+.chatting-header-user {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+}
+
+.chatting-back-button {
+    display: none;
+
+    align-items: center;
+    justify-content: center;
+
+    width: 38px;
+    height: 38px;
+
+    color: var(--text);
+    background: transparent;
+    border: none;
+    border-radius: 10px;
+
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.chatting-back-button:hover {
+    background: var(--background);
+}
+
+.chatting-user-avatar {
+    position: relative;
+
+    width: 46px;
+    height: 46px;
+    flex-shrink: 0;
+}
+
+.chatting-user-avatar img {
+    width: 100%;
+    height: 100%;
+
+    display: block;
+
+    object-fit: cover;
+    border-radius: 50%;
+}
+
+.chatting-status-dot {
+    position: absolute;
+    bottom: 1px;
+    left: 1px;
+
+    width: 11px;
+    height: 11px;
+
+    background: #4caf7d;
+    border: 2px solid white;
+    border-radius: 50%;
+}
+
+.chatting-user-info {
+    min-width: 0;
+}
+
+.chatting-user-info h3 {
+    margin: 0 0 5px;
+
+    color: var(--text);
+    font-size: 15px;
+    font-weight: 650;
+
+    overflow-wrap: anywhere;
+}
+
+.chatting-user-info span {
+    color: var(--primary);
+    font-size: 12px;
+}
+
+/* ========================================
+   Chat Body
+======================================== */
+
+.chatting-body {
+    flex: 1;
+    min-height: 0;
+
+    padding: 25px;
+
+    overflow-y: auto;
+    overscroll-behavior: contain;
+
+    background: var(--background);
+
+    scrollbar-width: thin;
+    scrollbar-color: #cbd8d1 transparent;
+}
+
+.chatting-body::-webkit-scrollbar {
+    width: 6px;
+}
+
+.chatting-body::-webkit-scrollbar-thumb {
+    background: #cbd8d1;
+    border-radius: 10px;
+}
+
+/* Empty Conversation */
+
+.chatting-user-start {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    margin: 35px 0 45px;
+
+    text-align: center;
+}
+
+.chatting-user-start img {
+    width: 75px;
+    height: 75px;
+
+    object-fit: cover;
+    border-radius: 50%;
+
+    border: 3px solid white;
+    box-shadow: 0 3px 15px rgba(30, 65, 50, 0.08);
+}
+
+.chatting-user-start h3 {
+    margin: 13px 0 5px;
+
+    color: var(--text);
+    font-size: 16px;
+    font-weight: 650;
+}
+
+.chatting-user-start p {
+    margin: 0;
+
+    color: var(--muted);
+    font-size: 13px;
+}
+
+/* ========================================
+   Messages
+======================================== */
+
+.chatting-messages {
+    display: flex;
+    flex-direction: column;
+    gap: 17px;
+
+    width: 100%;
+}
+
+.chatting-message {
+    display: flex;
+    align-items: flex-end;
+    gap: 9px;
+
+    max-width: min(75%, 650px);
+    min-width: 0;
+}
+
+.my-message {
+    align-self: flex-start;
+    flex-direction: row-reverse;
+}
+
+.other-message {
+    align-self: flex-end;
+}
+
+.chatting-message-avatar {
+    width: 31px;
+    height: 31px;
+
+    flex-shrink: 0;
+
+    object-fit: cover;
+    border-radius: 50%;
+}
+
+.chatting-message-content {
+    min-width: 0;
+    max-width: 100%;
+
+    padding: 11px 14px;
+
+    border-radius: 16px;
+
+    overflow-wrap: anywhere;
+    box-sizing: border-box;
+}
+
+.my-message .chatting-message-content {
+    color: white;
+    background: var(--primary);
+
+    border-bottom-left-radius: 5px;
+}
+
+.other-message .chatting-message-content {
+    color: var(--text);
+    background: white;
+
+    border: 1px solid var(--border);
+    border-bottom-right-radius: 5px;
+}
+
+.chatting-message-content p {
+    margin: 0;
+
+    font-size: 13px;
+    line-height: 1.8;
+
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.chatting-message-time {
+    display: block;
+
+    margin-top: 6px;
+
+    font-size: 10px;
+    opacity: 0.7;
+}
+
+/* ========================================
+   Message Images
+======================================== */
+
+.chatting-message-images {
+    display: grid;
+
+    grid-template-columns: repeat(2, minmax(0, 190px));
+
+    width: fit-content;
+    max-width: 100%;
+
+    gap: 5px;
+    margin-bottom: 5px;
+}
+
+.chatting-message-images img {
+    display: block;
+
+    width: 100%;
+    height: 130px;
+
+    min-width: 0;
+
+    object-fit: cover;
+    border-radius: 9px;
+
+    cursor: pointer;
+    transition: filter 0.2s ease;
+}
+
+/* صورة واحدة */
+
+.chatting-message-images:has(img:only-child) {
+    grid-template-columns: minmax(0, 190px);
+}
+
+.chatting-message-images img:hover {
+    filter: brightness(0.9);
+}
+
+/* ========================================
+   Footer
+======================================== */
+
+.chatting-footer {
+    width: 100%;
+    padding: 14px 25px;
+
+    flex-shrink: 0;
+    box-sizing: border-box;
+
+    background: white;
+    border-top: 1px solid var(--border);
+}
+
+/* Input Container */
+
+.chatting-input-container {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    width: 100%;
+    min-height: 54px;
+
+    padding: 6px 9px;
+    box-sizing: border-box;
+
+    background: #f7faf8;
+    border: 1px solid var(--border);
+    border-radius: 15px;
+
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.chatting-input-container:focus-within {
+    background: white;
+    border-color: var(--primary);
+
+    box-shadow: 0 0 0 3px rgba(57, 123, 105, 0.08);
+}
+
+.chatting-input-container > input {
+    flex: 1;
+    min-width: 0;
+    height: 40px;
+
+    padding: 0 5px;
+
+    color: var(--text);
+    background: transparent;
+
+    border: none;
+    outline: none;
+
+    font-family: inherit;
+    font-size: 13px;
+}
+
+.chatting-input-container > input::placeholder {
+    color: #a2aca7;
+}
+
+/* Image Button */
+
+.chatting-image-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 40px;
+    height: 40px;
+
+    flex-shrink: 0;
+
+    color: var(--primary);
+    background: transparent;
+    border-radius: 11px;
+
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.chatting-image-button:hover {
+    background: var(--primary-light);
+}
+
+/* Send Button */
+
+.chatting-send-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 42px;
+    height: 42px;
+
+    flex-shrink: 0;
+
+    color: white;
+    background: var(--primary);
+
+    border: none;
+    border-radius: 12px;
+
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.chatting-send-button:hover:not(:disabled) {
+    background: var(--primary-dark);
+    transform: translateY(-1px);
+}
+
+.chatting-send-button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+/* ========================================
+   Selected Images Preview
+======================================== */
+
+.chatting-images-preview {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+
+    max-height: 150px;
+    overflow-y: auto;
+
+    margin-bottom: 12px;
+    padding: 5px 3px;
+}
+
+.chatting-preview-item {
+    position: relative;
+
+    width: 75px;
+    height: 75px;
+
+    flex-shrink: 0;
+}
+
+.chatting-preview-item img {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    border: 1px solid var(--border);
+    border-radius: 11px;
+
+    cursor: pointer;
+    transition: filter 0.2s ease;
+}
+
+.chatting-preview-item img:hover {
+    filter: brightness(0.9);
+}
+
+.chatting-preview-item button {
+    position: absolute;
+    top: -7px;
+    left: -7px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 23px;
+    height: 23px;
+
+    color: white;
+    background: #d75d5d;
+
+    border: 2px solid white;
+    border-radius: 50%;
+
+    cursor: pointer;
+    transition: transform 0.2s ease;
+}
+
+.chatting-preview-item button:hover {
+    transform: scale(1.1);
+}
+
+/* ========================================
+   Image Viewer
+======================================== */
+
+.chatting-image-viewer {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 40px;
+    box-sizing: border-box;
+
+    background: rgba(10, 18, 15, 0.93);
+    backdrop-filter: blur(6px);
+}
+
+.chatting-image-viewer > img {
+    display: block;
+
+    max-width: 100%;
+    max-height: 90vh;
+    max-height: 90dvh;
+
+    object-fit: contain;
+
+    border-radius: 10px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+}
+
+.chatting-image-viewer-close {
+    position: absolute;
+    top: 22px;
+    left: 25px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 45px;
+    height: 45px;
+
+    color: white;
+    background: rgba(255, 255, 255, 0.12);
+
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 50%;
+
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.chatting-image-viewer-close:hover {
+    background: #d75d5d;
+    transform: rotate(90deg);
+}
+
+/* ========================================
+   Responsive - Tablet
+======================================== */
+
+@media (max-width: 900px) {
+    .chatting-body {
+        padding: 20px 17px;
+    }
+
+    .chatting-message {
+        max-width: 85%;
+    }
+
+    .chatting-footer {
+        padding: 12px 17px;
+    }
+}
+
+/* ========================================
+   Responsive - Mobile
+======================================== */
+
+@media (max-width: 650px) {
+    .chatting-header {
+        min-height: 65px;
+        padding: 9px 12px;
+    }
+
+    .chatting-back-button {
+        display: flex;
+    }
+
+    .chatting-user-avatar {
+        width: 41px;
+        height: 41px;
+    }
+
+    .chatting-body {
+        padding: 17px 11px;
+    }
+
+    .chatting-messages {
+        gap: 14px;
+    }
+
+    .chatting-message {
+        max-width: 90%;
+        gap: 7px;
+    }
+
+    .chatting-message-avatar {
+        width: 27px;
+        height: 27px;
+    }
+
+    .chatting-message-content {
+        padding: 10px 12px;
+    }
+
+    .chatting-message-content p {
+        font-size: 12px;
+    }
+
+    .chatting-message-images {
+        grid-template-columns: repeat(2, minmax(0, 145px));
+    }
+
+    .chatting-message-images:has(img:only-child) {
+        grid-template-columns: minmax(0, 145px);
+    }
+
+    .chatting-message-images img {
+        height: 105px;
+    }
+
+    .chatting-footer {
+        padding: 9px 11px;
+    }
+
+    .chatting-input-container {
+        min-height: 49px;
+        gap: 6px;
+        padding: 4px 6px;
+    }
+
+    .chatting-input-container > input {
+        font-size: 12px;
+    }
+
+    .chatting-image-button {
+        width: 36px;
+        height: 38px;
+    }
+
+    .chatting-send-button {
+        width: 39px;
+        height: 39px;
+    }
+
+    .chatting-image-viewer {
+        padding: 15px;
+    }
+
+    .chatting-image-viewer > img {
+        max-height: 85vh;
+        max-height: 85dvh;
+    }
+
+    .chatting-image-viewer-close {
+        top: 13px;
+        left: 13px;
+
+        width: 40px;
+        height: 40px;
+    }
+}
+
+/* ========================================
+   Small Mobile
+======================================== */
+
+@media (max-width: 380px) {
+    .chatting-message {
+        max-width: 94%;
+    }
+
+    .chatting-message-images {
+        grid-template-columns: repeat(2, minmax(0, 120px));
+    }
+
+    .chatting-message-images:has(img:only-child) {
+        grid-template-columns: minmax(0, 120px);
+    }
+
+    .chatting-message-images img {
+        height: 95px;
+    }
+}
+
+.chatting-status-dot {
+    position: absolute;
+    bottom: 2px;
+    left: 2px;
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    border: 2px solid white;
+}
+
+.chatting-status-dot.online {
+    background-color: #22c55e;
+}
+
+.chatting-status-dot.offline {
+    background-color: #9ca3af;
+}

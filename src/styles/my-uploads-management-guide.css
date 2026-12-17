@@ -1,0 +1,213 @@
+
+.upload-management-guide {
+    --primary: #397b69;
+    --primary-dark: #285e50;
+
+    width: 100%;
+    max-width: 1050px;
+    margin: 45px auto;
+    padding: 0 25px 40px;
+    direction: rtl;
+    animation: uploadGuideFade .4s ease;
+}
+
+.upload-guide-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 18px;
+    margin-bottom: 38px;
+}
+
+.upload-guide-header-icon {
+    min-width: 58px;
+    height: 58px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--primary);
+    background: #eaf3ef;
+    border-radius: 17px;
+}
+
+.upload-guide-header h1 {
+    font-size: 25px;
+    font-weight: 800;
+    color: #263b34;
+    margin: 0 0 10px;
+}
+
+.upload-guide-header p {
+    color: #7c8984;
+    font-size: 15px;
+    line-height: 1.9;
+    margin: 0;
+}
+
+.upload-guide-options {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.upload-guide-card {
+    min-height: 245px;
+    padding: 27px;
+    background: #fff;
+    border: 1px solid #e9efeb;
+    border-radius: 20px;
+    display: flex;
+    flex-direction: column;
+    cursor: pointer;
+    transition: 
+        transform .25s ease,
+        box-shadow .25s ease,
+        border-color .25s ease;
+}
+
+.upload-guide-card:hover {
+    transform: translateY(-5px);
+    border-color: #b7d4c8;
+    box-shadow: 0 12px 35px rgba(40, 94, 80, .09);
+}
+
+.upload-guide-card-icon {
+    width: 58px;
+    height: 58px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 17px;
+    margin-bottom: 22px;
+}
+
+.upload-guide-card-icon.posts {
+    color: #397b69;
+    background: #eaf4ef;
+}
+
+.upload-guide-card-icon.videos {
+    color: #6478b8;
+    background: #eef0fa;
+}
+
+.upload-guide-card-content h2 {
+    color: #293c35;
+    font-size: 20px;
+    font-weight: 800;
+    margin: 0 0 10px;
+}
+
+.upload-guide-card-content p {
+    color: #84908b;
+    font-size: 14px;
+    line-height: 1.9;
+    margin: 0;
+}
+
+.upload-guide-card-footer {
+    margin-top: auto;
+    padding-top: 23px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    color: var(--primary);
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.upload-guide-card:hover .upload-guide-card-footer svg {
+    transform: translateX(-4px);
+}
+
+.upload-guide-card-footer svg {
+    transition: transform .2s ease;
+}
+
+.upload-guide-footer {
+    margin-top: 30px;
+    padding: 17px 20px;
+    background: #f7faf8;
+    border: 1px solid #edf2ee;
+    border-radius: 13px;
+}
+
+.upload-guide-footer p {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    color: #84918b;
+    font-size: 13px;
+    margin: 0;
+}
+
+.upload-guide-footer svg {
+    color: var(--primary);
+    flex-shrink: 0;
+}
+
+@keyframes uploadGuideFade {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Responsive */
+
+@media (max-width: 650px) {
+    .upload-management-guide {
+        margin-top: 30px;
+        padding: 0 16px 30px;
+    }
+
+    .upload-guide-header {
+        gap: 13px;
+        margin-bottom: 27px;
+    }
+
+    .upload-guide-header-icon {
+        min-width: 48px;
+        height: 48px;
+        border-radius: 14px;
+    }
+
+    .upload-guide-header h1 {
+        font-size: 20px;
+    }
+
+    .upload-guide-header p {
+        font-size: 13px;
+    }
+
+    .upload-guide-options {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .upload-guide-card {
+        min-height: 220px;
+        padding: 22px;
+    }
+
+    .upload-guide-card-content h2 {
+        font-size: 18px;
+    }
+
+    .upload-guide-card-content p {
+        font-size: 13px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .upload-management-guide,
+    .upload-guide-card,
+    .upload-guide-card-footer svg {
+        animation: none;
+        transition: none;
+    }
+}
