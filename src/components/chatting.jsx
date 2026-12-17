@@ -9,6 +9,7 @@ import {
     X
 } from "lucide-react";
 
+import { v4 as uuidv4 } from 'uuid';
 import Loading from "./loading";
 import "../styles/chatting.css";
 import { supabase } from "../supabaseClient";
@@ -33,9 +34,7 @@ export default function Chatting() {
     const messagesEndRef = useRef(null);
 
     // ID خاص بجلسة المحادثة الحالية
-    const chatSessionId = useRef(
-        `${Date.now()}-${Math.random().toString(36).slice(2)}`
-    );
+    const chatSessionId = useRef(uuidv4());
     // تحديد حالة المستخدم الآخر
     const isOtherUserOnline = onlineUsers.includes(id);
 

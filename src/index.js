@@ -29,6 +29,7 @@ import UserProfile from "./components/user_profile";
 import TopContributors from './components/top-contributors';
 import ChattingGuide from './components/chatting-guide';
 import Chatting from './components/chatting';
+import CommunityUsers from './components/community-users';
 import MidadAi from './components/midad-ai';
 import './styles/index.css';
 
@@ -58,6 +59,7 @@ root.render(
          <Route path="/top-contributors" element={<TopContributors />} />
          <Route path="/chatting-guide" element={<ChattingGuide />} />
          <Route path="/chatting/:id" element={<Chatting />} />
+         <Route path="/community-users" element={<CommunityUsers />}></Route>
          <Route path="/midad-ai" element={<MidadAi />} />
       </Route>
        

@@ -10,7 +10,7 @@ export default function ProtectedComponent() {
     const [loading, setLoading] = useState(true);
 
     const [avatar_url, setAvatarUrl] = useState("../imgs/midad_avatar.jpg");
-    const [userData, setUserData] = useState([]);
+    const [userData, setUserData] = useState({});
 
     // قائمة المستخدمين المتصلين
     const [onlineUsers, setOnlineUsers] = useState([]);
@@ -28,9 +28,7 @@ export default function ProtectedComponent() {
 
                 const { data: { session }, error } = await supabase.auth.getSession();
 
-                if (error) {
-                    throw error;
-                }
+                if (error) throw error;
 
                 if (!session) {
                     setSession(null);
@@ -44,7 +42,7 @@ export default function ProtectedComponent() {
                     .single();
 
                 if (qError) {
-                    console.error('Error fetching avatar:', qError.message);
+                    console.error('Error fetching profile:', qError.message);
                 } else if (qData) {
                     setAvatarUrl(qData.avatar_url);
                     setUserData(qData);
@@ -68,8 +66,8 @@ export default function ProtectedComponent() {
         fetchSession();
 
         const { data: { subscription } } = supabase.auth.onAuthStateChange(
-            (_event, session) => {
-                setSession(session);
+            (_event, newSession) => {
+                setSession(newSession);
             }
         );
 
@@ -84,6 +82,8 @@ export default function ProtectedComponent() {
         if (!session?.user?.id) return;
 
         const userId = session.user.id;
+
+        let isActive = true;
 
         const updatePresence = async (isOnline) => {
 
@@ -103,29 +103,54 @@ export default function ProtectedComponent() {
 
         };
 
+
+        // عند دخول المستخدم
         updatePresence(true);
 
-        const interval = setInterval(() => {
-            updatePresence(true);
-        }, 30000);
 
+        // عند مغادرة الصفحة أو إغلاقها
         const handlePageHide = () => {
+
             updatePresence(false);
+
         };
+
+
+        // عند العودة إلى الموقع
+        const handleVisibilityChange = () => {
+
+            if (document.visibilityState === "visible") {
+                updatePresence(true);
+            }
+
+        };
+
 
         window.addEventListener("pagehide", handlePageHide);
 
+        document.addEventListener(
+            "visibilitychange",
+            handleVisibilityChange
+        );
+
+
         return () => {
 
-            clearInterval(interval);
+            isActive = false;
+
             window.removeEventListener("pagehide", handlePageHide);
+
+            document.removeEventListener(
+                "visibilitychange",
+                handleVisibilityChange
+            );
 
         };
 
     }, [session]);
 
 
-    // Realtime: متابعة جميع المستخدمين المتصلين
+    // جلب المستخدمين المتصلين من قاعدة البيانات
     useEffect(() => {
 
         if (!session?.user?.id) return;
@@ -134,10 +159,16 @@ export default function ProtectedComponent() {
 
         const getOnlineUsers = async () => {
 
+            // تجاهل المستخدمين الذين لم يحدثوا آخر ظهور خلال 90 ثانية
+            const lastSeenLimit = new Date(
+                Date.now() - 90000
+            ).toISOString();
+
             const { data, error } = await supabase
                 .from("user_presence")
-                .select("user_id")
-                .eq("is_online", true);
+                .select("user_id, last_seen_at, is_online")
+                .eq("is_online", true)
+                .gte("last_seen_at", lastSeenLimit);
 
             if (error) {
                 console.error("Get online users error:", error.message);
@@ -145,11 +176,23 @@ export default function ProtectedComponent() {
             }
 
             if (isSubscribed) {
-                setOnlineUsers(data.map(user => user.user_id));
+                setOnlineUsers(data);
             }
 
         };
 
+
+        // جلب الحالة عند بداية الاشتراك
+        getOnlineUsers();
+
+
+        // إعادة فحص الجدول كل 30 ثانية
+        const interval = setInterval(() => {
+            getOnlineUsers();
+        }, 30000);
+
+
+        // متابعة تغييرات الجدول لحظيًا
         const channel = supabase
             .channel("all-users-presence")
             .on(
@@ -163,55 +206,77 @@ export default function ProtectedComponent() {
 
                     if (!isSubscribed) return;
 
-                    if (payload.eventType === "INSERT" || payload.eventType === "UPDATE") {
+                    if (
+                        payload.eventType === "INSERT" ||
+                        payload.eventType === "UPDATE"
+                    ) {
 
-                        const userId = payload.new.user_id;
+                        const user = payload.new;
 
-                        if (payload.new.is_online) {
+                        setOnlineUsers(currentUsers => {
 
-                            setOnlineUsers(currentUsers => {
+                            if (user.is_online) {
 
-                                if (currentUsers.includes(userId)) {
-                                    return currentUsers;
+                                const exists = currentUsers.some(
+                                    item => item.user_id === user.user_id
+                                );
+
+                                if (exists) {
+
+                                    return currentUsers.map(item =>
+                                        item.user_id === user.user_id
+                                            ? user
+                                            : item
+                                    );
+
                                 }
 
-                                return [...currentUsers, userId];
+                                return [...currentUsers, user];
 
-                            });
+                            }
 
-                        } else {
-
-                            setOnlineUsers(currentUsers =>
-                                currentUsers.filter(id => id !== userId)
+                            return currentUsers.filter(
+                                item => item.user_id !== user.user_id
                             );
 
-                        }
+                        });
 
                     }
+
 
                     if (payload.eventType === "DELETE") {
 
                         const userId = payload.old.user_id;
 
                         setOnlineUsers(currentUsers =>
-                            currentUsers.filter(id => id !== userId)
+                            currentUsers.filter(
+                                item => item.user_id !== userId
+                            )
                         );
 
                     }
 
                 }
             )
-            .subscribe(async (status) => {
+            .subscribe((status) => {
 
                 if (status === "SUBSCRIBED") {
-                    await getOnlineUsers();
+                    getOnlineUsers();
+                }
+
+                if (status === "CHANNEL_ERROR") {
+                    console.error("Presence Realtime channel error");
                 }
 
             });
 
+
         return () => {
 
             isSubscribed = false;
+
+            clearInterval(interval);
+
             supabase.removeChannel(channel);
 
         };

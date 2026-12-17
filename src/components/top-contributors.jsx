@@ -4,11 +4,13 @@ import { useNavigate, useOutletContext } from "react-router-dom";
 
 import {
     Trophy,
-    Heart,
+    Star,
     Users,
     LoaderCircle,
     AlertCircle,
-    Medal
+    Medal,
+    Search,
+    Award
 } from "lucide-react";
 
 import { supabase } from "../supabaseClient";
@@ -21,6 +23,7 @@ export default function TopContributors() {
     const navigate = useNavigate();
 
     const [contributors, setContributors] = useState([]);
+    const [search, setSearch] = useState("");
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState("");
 
@@ -51,7 +54,7 @@ export default function TopContributors() {
                         ascending: true
                     });
 
-                if (error) throw error.message;
+                if (error) throw error;
 
                 if (!ignore) {
                     setContributors(data || []);
@@ -83,6 +86,24 @@ export default function TopContributors() {
 
     }, []);
 
+    // Search users
+    const filteredContributors = contributors.filter((contributor) => {
+
+        return contributor.username
+            ?.toLowerCase()
+            .includes(search.trim().toLowerCase());
+
+    });
+
+    // Find current user's global rank
+    const myRank = contributors.findIndex(
+        (contributor) => contributor.id === user_id
+    );
+
+    const currentUser = myRank !== -1
+        ? contributors[myRank]
+        : null;
+
     function openProfile(id) {
         navigate(`/user-profile/${id}`);
     }
@@ -93,11 +114,7 @@ export default function TopContributors() {
             return <Trophy size={19} />;
         }
 
-        if (index === 1) {
-            return <Medal size={19} />;
-        }
-
-        if (index === 2) {
+        if (index === 1 || index === 2) {
             return <Medal size={19} />;
         }
 
@@ -165,109 +182,221 @@ export default function TopContributors() {
                 <div className="contributors-state">
                     <Users size={35} />
                     <h2>لا يوجد مساهمون بعد</h2>
-                    <p>سيظهر المستخدمون هنا بمجرد حصولهم على Favorites.</p>
+                    <p>سيظهر المستخدمون هنا بمجرد حصولهم على Contributions.</p>
                 </div>
 
             ) : (
 
-                <section className="contributors-list">
+                <>
 
-                    {contributors.map((contributor, index) => {
+                    {/* Search */}
+                    <div className="contributors-search">
 
-                        const isCurrentUser =
-                            contributor.id === user_id;
+                        <Search size={20} />
 
-                        return (
+                        <input
+                            type="text"
+                            placeholder="ابحث عن مستخدم..."
+                            value={search}
+                            onChange={(e) => setSearch(e.target.value)}
+                        />
 
-                            <article
-                                key={contributor.id}
-                                className={`contributor-card ${
-                                    isCurrentUser ? "current-user" : ""
-                                }`}
-                                onClick={() => openProfile(contributor.id)}
-                                role="button"
-                                tabIndex={0}
-                                onKeyDown={e => {
-                                    if (
-                                        e.key === "Enter" ||
-                                        e.key === " "
-                                    ) {
-                                        e.preventDefault();
-                                        openProfile(contributor.id);
-                                    }
-                                }}
+                    </div>
+
+                    {/* Contributors list */}
+                    {filteredContributors.length === 0 ? (
+
+                        <div className="contributors-state">
+                            <Users size={35} />
+                            <h2>لم يتم العثور على المستخدم</h2>
+                            <p>جرب البحث باستخدام اسم مستخدم آخر.</p>
+                        </div>
+
+                    ) : (
+
+                        <section className="contributors-list">
+
+                            {filteredContributors.map((contributor) => {
+
+                                // Original rank in the complete list
+                                const index = contributors.findIndex(
+                                    (user) => user.id === contributor.id
+                                );
+
+                                const isCurrentUser =
+                                    contributor.id === user_id;
+
+                                return (
+
+                                    <article
+                                        key={contributor.id}
+                                        className={`contributor-card ${
+                                            isCurrentUser ? "current-user" : ""
+                                        }`}
+                                        onClick={() => openProfile(contributor.id)}
+                                        role="button"
+                                        tabIndex={0}
+                                        onKeyDown={e => {
+                                            if (
+                                                e.key === "Enter" ||
+                                                e.key === " "
+                                            ) {
+                                                e.preventDefault();
+                                                openProfile(contributor.id);
+                                            }
+                                        }}
+                                    >
+
+                                        {/* Rank */}
+                                        <div className={`contributor-rank rank-${index + 1}`}>
+
+                                            {getRankIcon(index) || (
+                                                <span>{index + 1}</span>
+                                            )}
+
+                                        </div>
+
+                                        {/* Avatar */}
+                                        <div className="contributor-avatar">
+
+                                            <img
+                                                src={
+                                                    contributor.avatar_url ||
+                                                    "/default-avatar.png"
+                                                }
+                                                alt={contributor.username || "مستخدم مداد"}
+                                                loading="lazy"
+                                            />
+
+                                        </div>
+
+                                        {/* User details */}
+                                        <div className="contributor-info">
+
+                                            <div className="contributor-name">
+
+                                                <h3>
+                                                    {contributor.username || "مستخدم مداد"}
+                                                </h3>
+
+                                                {isCurrentUser && (
+                                                    <span className="you-badge">
+                                                        أنت
+                                                    </span>
+                                                )}
+
+                                            </div>
+
+                                            <span className="contributor-description">
+                                                {index === 0
+                                                    ? "أكثر المساهمين في مداد!"
+                                                    : `المركز ${index + 1} في المساهمات`}
+                                            </span>
+
+                                        </div>
+
+                                        {/* Favorites */}
+                                        <div className="contributor-favorites">
+
+                                            <Star size={19} />
+
+                                            <strong>
+                                                {Number(
+                                                    contributor.contributions || 0
+                                                ).toLocaleString("en-US")}
+                                            </strong>
+
+                                            <span>Contributions</span>
+
+                                        </div>
+
+                                    </article>
+
+                                );
+
+                            })}
+
+                        </section>
+
+                    )}
+
+                    {/* Current user's global rank */}
+                    <section className="my-contributor-rank">
+
+                        <div className="my-rank-heading">
+
+                            <div className="my-rank-icon">
+                                <Award size={23} />
+                            </div>
+
+                            <div>
+                                <h2>ترتيبك في مداد</h2>
+                                <p>
+                                    موقعك بين جميع مستخدمي المنصة.
+                                </p>
+                            </div>
+
+                        </div>
+
+                        {currentUser ? (
+
+                            <div
+                                className="my-rank-content"
+                                onClick={() => openProfile(currentUser.id)}
                             >
 
-                                {/* Rank */}
-                                <div className={`contributor-rank rank-${index + 1}`}>
+                                <div className="mainy" style={{ display: 'flex', justifyContent: 'space-between', width: '80%' }}>
 
-                                    {getRankIcon(index) || (
-                                        <span>{index + 1}</span>
-                                    )}
-
-                                </div>
-
-                                {/* Avatar */}
-                                <div className="contributor-avatar">
+                                <div className="my-rank-user">
 
                                     <img
                                         src={
-                                            contributor.avatar_url ||
+                                            currentUser.avatar_url ||
                                             "/default-avatar.png"
                                         }
-                                        alt={contributor.username}
-                                        loading="lazy"
+                                        alt={currentUser.username || "أنت"}
                                     />
 
-                                </div>
+                                    <div>
+                                        <strong>
+                                            {currentUser.username || "مستخدم مداد"}
+                                        </strong>
 
-                                {/* User details */}
-                                <div className="contributor-info">
-
-                                    <div className="contributor-name">
-
-                                        <h3>
-                                            {contributor.username || "مستخدم مداد"}
-                                        </h3>
-
-                                        {isCurrentUser && (
-                                            <span className="you-badge">
-                                                أنت
-                                            </span>
-                                        )}
-
+                                        <span>ترتيبك الحالي بين المساهمين</span>
                                     </div>
 
-                                    <span className="contributor-description">
-                                        {index === 0
-                                            ? "أكثر المساهمين في مداد!"
-                                            : `المركز ${index + 1} في المساهمات`}
-                                    </span>
-
                                 </div>
-
-                                {/* Favorites */}
-                                <div className="contributor-favorites">
-
-                                    <Heart size={19} />
+                                
+                                <div className="my-rank-contributions">
+                                    <Star size={17} />
 
                                     <strong>
                                         {Number(
-                                            contributor.contributions || 0
+                                            currentUser.contributions || 0
                                         ).toLocaleString("en-US")}
                                     </strong>
-
-                                    <span>Favorites</span>
+                                </div>
 
                                 </div>
 
-                            </article>
+                                <div className="my-rank-number">
+                                    <span>#{myRank + 1}</span>
+                                    <small>من {contributors.length}</small>
+                                </div>
 
-                        );
+                            </div>
 
-                    })}
+                        ) : (
 
-                </section>
+                            <p className="my-rank-unavailable">
+                                لم نتمكن من العثور على ترتيب حسابك.
+                            </p>
+
+                        )}
+
+                    </section>
+
+                </>
 
             )}
 

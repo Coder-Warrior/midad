@@ -79,6 +79,12 @@ export default function SignUp() {
             return;
         }
 
+        if (authData?.user && authData.user.identities?.length === 0) {
+            setErrorMessage("حدثت مشكلة يرجى المحاولة لاحقا");
+            setIsSubmitting(false);
+            return;
+        }
+
         sessionStorage.setItem(
             'pending-email-verification',
             authData.user.email

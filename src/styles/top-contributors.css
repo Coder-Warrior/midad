@@ -196,7 +196,7 @@
     align-items: center;
     justify-content: center;
     gap: 7px;
-    color: #d66c78;
+    color: #efcd49;
 }
 
 .contributor-favorites strong {
@@ -320,6 +320,240 @@
 
     .contributor-favorites span {
         display: none;
+    }
+
+}
+
+
+/* Search */
+
+.contributors-search {
+    width: 100%;
+    max-width: 550px;
+    height: 50px;
+    padding: 0 16px;
+    margin-bottom: 25px;
+
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    border: 1px solid #e6ece8;
+    border-radius: 13px;
+    background: #fff;
+    color: #84938b;
+
+    box-sizing: border-box;
+    transition: 0.2s ease;
+}
+
+.contributors-search:focus-within {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(57, 123, 105, 0.08);
+}
+
+.contributors-search input {
+    width: 100%;
+    min-width: 0;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: #263b34;
+    font-size: 14px;
+    font-family: inherit;
+}
+
+/* My Global Rank */
+
+.my-contributor-rank {
+    padding: 22px;
+    border-radius: 18px;
+    border: 1px solid #dcebe3;
+    background: linear-gradient(135deg, #f2f8f4, #ffffff);
+    z-index: 1111;
+    position: fixed;
+    width: 100%;
+    right: 0;
+    bottom: 0;
+}
+
+.my-rank-heading {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.my-rank-icon {
+    width: 45px;
+    height: 45px;
+    border-radius: 13px;
+    background: #e0efe6;
+    color: var(--primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.my-rank-heading h2 {
+    margin: 0 0 5px;
+    font-size: 17px;
+    font-weight: 800;
+    color: #30483d;
+}
+
+.my-rank-heading p {
+    margin: 0;
+    color: #89978f;
+    font-size: 12px;
+}
+
+.my-rank-content {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 17px;
+    background: #fff;
+    border: 1px solid #e7eee9;
+    border-radius: 14px;
+    cursor: pointer;
+    transition: 0.2s ease;
+    flex-direction: column;
+}
+
+.my-rank-content:hover {
+    border-color: #8bbda8;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 16px rgba(39, 91, 72, 0.06);
+}
+
+.my-rank-number {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 65px;
+    color: var(--primary);
+}
+
+.my-rank-number span {
+    font-size: 25px;
+    font-weight: 900;
+}
+
+.my-rank-number small {
+    font-size: 10px;
+    color: #98a39d;
+}
+
+.my-rank-user {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex: 1;
+    min-width: 0;
+}
+
+.my-rank-user img {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    object-fit: cover;
+    flex-shrink: 0;
+}
+
+.my-rank-user div {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 0;
+}
+
+.my-rank-user strong {
+    font-size: 14px;
+    color: #30483d;
+    overflow-wrap: anywhere;
+}
+
+.my-rank-user span {
+    font-size: 11px;
+    color: #98a39d;
+}
+
+.my-rank-contributions {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    color: #efcd49;
+}
+
+.my-rank-contributions strong {
+    color: #394c43;
+    font-size: 15px;
+}
+
+.my-rank-unavailable {
+    margin: 0;
+    padding: 15px;
+    text-align: center;
+    color: #89978f;
+    font-size: 13px;
+}
+
+/* Responsive */
+
+@media (max-width: 600px) {
+
+    .contributors-search {
+        height: 46px;
+        margin-bottom: 20px;
+    }
+
+    .my-contributor-rank {
+        padding: 15px;
+        margin-top: 30px;
+    }
+
+    .my-rank-content {
+        gap: 10px;
+        padding: 12px 9px;
+    }
+
+    .my-rank-number {
+        min-width: 48px;
+    }
+
+    .my-rank-number span {
+        font-size: 21px;
+    }
+
+    .my-rank-user {
+        gap: 8px;
+    }
+
+    .my-rank-user img {
+        width: 39px;
+        height: 39px;
+    }
+
+    .my-rank-user strong {
+        font-size: 12px;
+    }
+
+    .my-rank-user span {
+        font-size: 9px;
+    }
+
+    .my-rank-contributions {
+        gap: 4px;
+    }
+
+    .my-rank-contributions svg {
+        width: 14px;
+    }
+
+    .my-rank-contributions strong {
+        font-size: 12px;
     }
 
 }

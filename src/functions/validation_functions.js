@@ -144,6 +144,8 @@ export function loginVideoValidation(videoFile, title, description, thumbnailFil
 
   if (video_duration > 480) {
     errors.duration = "يجب الا تتعدى مدة الفيديو ال 8 دقاءق"
+  } else if (video_duration < 150) {
+    errors.duration = "يجب الا تقل مدة الفيديو عن دقيقتين ونصف"
   }
 
   return errors;

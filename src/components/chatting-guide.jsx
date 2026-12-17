@@ -24,6 +24,7 @@ export default function ChattingGuide() {
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState("");
 
+    console.log(onlineUsers)
 
     // جلب الأصدقاء
     const fetchFriends = async () => {
@@ -245,7 +246,11 @@ export default function ChattingGuide() {
                         {filteredFriends.map((friend) => {
 
                             // تحديد حالة الصديق
-                            const isOnline = onlineUsers.includes(friend.id);
+                            const isOnline = onlineUsers.some(user =>
+                                user.is_online === true &&
+                                (Date.now() - new Date(user.last_seen_at).getTime()) < 30000 &&
+                                user.user_id === friend.id
+                            );
 
                             return (
 

@@ -1,0 +1,220 @@
+
+.community-users-page {
+    width: 100%;
+    padding: 25px;
+    direction: rtl;
+    box-sizing: border-box;
+}
+
+/* Header */
+
+.community-users-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.community-users-header h2 {
+    font-size: 25px;
+    color: var(--text-color, #222);
+    margin: 0 0 8px;
+}
+
+.community-users-header p {
+    color: #888;
+    font-size: 14px;
+    margin: 0;
+}
+
+.community-users-icon {
+    width: 55px;
+    height: 55px;
+    border-radius: 16px;
+    background: rgba(74, 105, 189, 0.1);
+    color: #4a69bd;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Search */
+
+.community-users-search {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    max-width: 550px;
+    padding: 0 16px;
+    height: 50px;
+    border: 1px solid #e5e5e5;
+    border-radius: 12px;
+    color: #888;
+    background: var(--card-bg, #fff);
+    margin-bottom: 30px;
+    box-sizing: border-box;
+}
+
+.community-users-search:focus-within {
+    border-color: #4a69bd;
+    box-shadow: 0 0 0 3px rgba(74, 105, 189, 0.08);
+}
+
+.community-users-search input {
+    width: 100%;
+    min-width: 0;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: var(--text-color, #222);
+    font-size: 14px;
+    font-family: inherit;
+}
+
+/* Grid */
+
+.community-users-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+    gap: 18px;
+}
+
+/* User Card */
+
+.community-user-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 25px 18px;
+    border: 1px solid #ededed;
+    border-radius: 16px;
+    background: var(--card-bg, #fff);
+    text-decoration: none;
+    color: inherit;
+    transition: 0.25s ease;
+    min-width: 0;
+}
+
+.community-user-card:hover {
+    transform: translateY(-5px);
+    border-color: #4a69bd;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.06);
+}
+
+/* Avatar */
+
+.community-user-avatar {
+    width: 75px;
+    height: 75px;
+    border-radius: 50%;
+    overflow: hidden;
+    background: #eef1fa;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 15px;
+    color: #4a69bd;
+    font-size: 27px;
+    font-weight: bold;
+    flex-shrink: 0;
+}
+
+.community-user-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Info */
+
+.community-user-info {
+    width: 100%;
+    min-width: 0;
+}
+
+.community-user-info h3 {
+    font-size: 16px;
+    margin: 0 0 8px;
+    color: var(--text-color, #222);
+    overflow-wrap: anywhere;
+}
+
+.community-user-info p {
+    font-size: 13px;
+    color: #888;
+    margin: 0;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    min-height: 42px;
+}
+
+/* View Profile */
+
+.community-user-view {
+    margin-top: 18px;
+    padding: 9px 16px;
+    border-radius: 9px;
+    background: rgba(74, 105, 189, 0.09);
+    color: #4a69bd;
+    font-size: 12px;
+    transition: 0.2s;
+}
+
+.community-user-card:hover .community-user-view {
+    background: #4a69bd;
+    color: white;
+}
+
+/* Messages */
+
+.community-users-message {
+    width: 100%;
+    padding: 45px 15px;
+    text-align: center;
+    color: #888;
+    font-size: 14px;
+}
+
+.community-users-message.error {
+    color: #dc3545;
+}
+
+/* Responsive */
+
+@media (max-width: 600px) {
+
+    .community-users-page {
+        padding: 15px;
+    }
+
+    .community-users-header h2 {
+        font-size: 21px;
+    }
+
+    .community-users-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .community-user-card {
+        padding: 20px 10px;
+    }
+
+    .community-user-avatar {
+        width: 62px;
+        height: 62px;
+    }
+
+    .community-user-view {
+        font-size: 11px;
+        padding: 8px 10px;
+    }
+
+}

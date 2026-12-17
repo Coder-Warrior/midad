@@ -8,7 +8,6 @@ import {
     X,
     ChevronLeft,
     UserRound,
-    Users,
     MessageCircle,
     Newspaper,
     LogOut,
@@ -20,7 +19,8 @@ import {
     Star,
     Trophy,
     UserPlus,
-    CpuAi
+    CpuAi,
+    Users
 } from 'lucide-react';
 
 import { supabase } from '../../supabaseClient';
@@ -40,6 +40,7 @@ import midadLogo from '../../imgs/midad_secondry_logo.png';
 const navigationItems = [
     { title: 'الرئيسية', description: 'لوحة التحكم الخاصة بك', icon: LayoutDashboard, path: '/' },
     { title: 'أقوى المؤثرين في مداد', description: 'الاشخاص الاكثرافادة للمجتمع على منصة مداد', icon: Trophy, path: '/top-contributors' },
+    { title: 'المجتمع', description: 'ابحث عن الاشخاص المؤثرين في مداد!', icon: Users, path: '/community-users' },
     { title: 'الرسائل', description: 'محادثاتك ورسائلك', icon: MessageCircle, path: '/chatting-guide' },
     { title: 'المنشورات', description: 'استكشف المقالات والفيديوهات العلمية', icon: Newspaper, path: '/posts-guide' },
     { title: 'الفيديوهات والمنشورات التي افادتك', description: 'المحتوى الذي افادك', icon: Star, path: '/favorites-guide' },
