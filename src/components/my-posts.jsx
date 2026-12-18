@@ -425,8 +425,8 @@ export default function MyPosts() {
             // 4. رفع الصور الجديدة إلى Supabase Storage
             for (const image of newImages) {
 
-                const filePath =
-                    `${user_id}/${editingPost.id}/${uuidv4()}-${image.file.name}`;
+                const extension = image.file.name.split('.').pop();
+                const filePath = `${user_id}/${editingPost.id}/${uuidv4()}.${extension}`;
 
                 const { data, error: uploadError } = await supabase.storage
                     .from("posts_images")

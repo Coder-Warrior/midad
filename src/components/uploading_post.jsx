@@ -132,7 +132,8 @@ const handlePostUploading = async () => {
     const uploadedImages = [];
 
     for (const [index, image] of images.entries()) {
-        const filePath = `${user_id}/${postData.id}/${uuidv4()}-${image.file.name}`;
+        const extension = image.file.name.split('.').pop();
+        const filePath = `${user_id}/${postData.id}/${uuidv4()}.${extension}`;
 
         const { data: storageData, error: storageError } =
             await supabase.storage
