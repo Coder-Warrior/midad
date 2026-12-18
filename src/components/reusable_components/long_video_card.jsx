@@ -92,13 +92,6 @@ export default function VideoCard({ title, thumbnail, duration, creator, avatar,
                     </div>
                 </div>
 
-                <button
-                    className="video-menu"
-                    aria-label="More options"
-                >
-                    ⋮
-                </button>
-
             </div>
         </article>
     );

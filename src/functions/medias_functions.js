@@ -48,7 +48,7 @@ export const getTheFirstFrameOFTheVideo = (videoFile) => {
   video.preload = 'metadata';
 
   video.addEventListener('loadeddata', () => {
-    video.currentTime = 0.1;
+    video.currentTime = 1;
   }, { once: true });
 
   video.addEventListener('seeked', () => {

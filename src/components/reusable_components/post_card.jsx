@@ -484,14 +484,6 @@ const handleImageClose = () => {
 
                     </div>
 
-                    <button
-                        className="post-more-button"
-                        type="button"
-                        aria-label="المزيد"
-                    >
-                        <MoreHorizontal size={22} />
-                    </button>
-
                 </header>
 
 
