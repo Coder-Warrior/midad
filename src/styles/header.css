@@ -311,7 +311,7 @@
 /* USER MENU */
 
 .user-menu-panel {
-  width: 290px;
+  width: 100%;
 }
 
 .user-menu-info {
@@ -602,7 +602,7 @@
 @media (max-width: 600px) {
   .notifications-panel {
     width: min(360px, 92vw);
-    left: -8px;
+    left: 0;
     right: auto;
     padding: 14px;
   }
