@@ -372,11 +372,7 @@
     border-radius: 18px;
     border: 1px solid #dcebe3;
     background: linear-gradient(135deg, #f2f8f4, #ffffff);
-    z-index: 1111;
-    position: fixed;
     width: 100%;
-    right: 0;
-    bottom: 0;
 }
 
 .my-rank-heading {

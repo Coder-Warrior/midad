@@ -1,6 +1,6 @@
 
 .midad-ai-page {
-    height: calc(100vh - 80px);
+    height: 100vh;
     min-height: 500px;
     display: flex;
     flex-direction: column;
@@ -349,12 +349,6 @@
 
 @media (max-width: 768px) {
 
-    .midad-ai-page {
-        height: calc(100dvh - 70px);
-        min-height: 450px;
-        border-radius: 10px;
-    }
-
     .midad-ai-header {
         padding: 14px;
     }
@@ -655,5 +649,52 @@
 
     .midad-ai-message-text .katex {
         font-size: 0.95em;
+    }
+}
+
+.midad-ai-chat {
+    min-width: 0;
+    overflow-x: hidden;
+}
+
+.midad-ai-message {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+
+    width: 85%;
+    max-width: 85%;
+    min-width: 0;
+    box-sizing: border-box;
+}
+
+.midad-ai-message-content {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+
+    flex: 1;
+    width: auto;
+    min-width: 0;
+    max-width: 100%;
+}
+
+.midad-ai-message-text {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+
+    overflow-wrap: anywhere;
+}
+
+.midad-ai-message-avatar {
+    flex-shrink: 0;
+}
+
+@media (max-width: 768px) {
+    .midad-ai-message {
+        width: 95%;
+        max-width: 95%;
     }
 }

@@ -158,7 +158,6 @@
 .header-menu-panel {
   position: absolute;
   top: calc(100% + 15px);
-  right: 0;
 
   width: 340px;
   padding: 20px;
@@ -173,6 +172,9 @@
 
   animation: menuAppear .22s ease both;
   transform-origin: top right;
+  height: 400px;
+  overflow-y: scroll;
+  right: -3px;
 }
 
 .menu-panel-heading {
@@ -627,7 +629,6 @@
     font-size: 10px;
   }
 }
-
 @media (max-width: 463px) {
   .header-brand {
     display: none;
