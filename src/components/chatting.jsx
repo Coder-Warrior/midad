@@ -36,7 +36,11 @@ export default function Chatting() {
     // ID خاص بجلسة المحادثة الحالية
     const chatSessionId = useRef(uuidv4());
     // تحديد حالة المستخدم الآخر
-    const isOtherUserOnline = onlineUsers.includes(id);
+    const isOtherUserOnline = onlineUsers.some(user =>
+                                user.is_online === true &&
+                                (Date.now() - new Date(user.last_seen_at).getTime()) < 30000 &&
+                                user.user_id === id
+                            );
 
 
     // النزول تلقائياً لآخر رسالة

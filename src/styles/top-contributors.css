@@ -69,6 +69,8 @@
     display: flex;
     flex-direction: column;
     gap: 13px;
+    overflow-y: scroll;
+    height: 311px;
 }
 
 .contributor-card {

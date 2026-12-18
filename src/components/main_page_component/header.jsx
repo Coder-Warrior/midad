@@ -169,19 +169,6 @@ function UserMenu({ username, email, onClose }) {
                 <ChevronLeft size={17} className="menu-item-arrow" />
             </button>
 
-            <button className="menu-item" onClick={onClose}>
-                <span className="menu-item-icon">
-                    <Settings size={19} />
-                </span>
-
-                <span className="menu-item-content">
-                    <strong>إعدادات الحساب</strong>
-                    <small>إدارة تفضيلاتك</small>
-                </span>
-
-                <ChevronLeft size={17} className="menu-item-arrow" />
-            </button>
-
             <button className="menu-item" onClick={() => {
                 onClose();
                 navigate('/my-uploads-management-guide');
