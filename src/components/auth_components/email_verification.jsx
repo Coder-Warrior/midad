@@ -162,7 +162,8 @@ export default function EmailVerification() {
 
                 <h2>تأكيد البريد الإلكتروني</h2>
                 <p className="subtitle">
-                    لقد أرسلنا رمز التحقق إلى بريدك الإلكتروني. يرجى إدخاله أدناه للتأكد من ملكية حسابك.
+                    لقد ارسلنا رمز الى هذا البريد الالكتروني للتأكد من ملكيتك له اذا كنت انت صاحب البريد الرجاء ادخال الرمز المرسل <br/>
+                    <strong>ملحوظة اذا لم تجد الرمز المرسل في ال inbox الرجاء تفقد ال spam "الرساءل الغير مرغوب فيها"</strong>
                 </p>
 
                 {errorMessage && <div className="error-message">{errorMessage}</div>}

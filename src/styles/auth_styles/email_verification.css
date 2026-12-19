@@ -95,3 +95,13 @@
     direction: rtl;
     animation: slideIn 0.3s ease-out;
 }
+
+.subtitle strong {
+  color: #B45309;
+  background-color: #FFFBEB;
+  border: 1px solid #FDE68A;
+  padding: 10px 14px;
+  border-radius: 8px;
+  display: inline-block;
+  margin: 10px 0;
+}
