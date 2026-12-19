@@ -374,7 +374,7 @@ if (updatingError) throw updatingError;
           )}
 
           <div className="form-footer">
-            <button 
+            {/*<button 
               type="submit" 
               className={`publish-btn ${isUploading ? 'loading' : ''}`}
               disabled={isUploading}
@@ -387,6 +387,13 @@ if (updatingError) throw updatingError;
                   نشر الفيديو
                 </>
               )}
+            </button>*/}
+            <button 
+              type="submit" 
+              className={`publish-btn ${isUploading ? 'loading' : ''}`}
+              disabled={true}
+            >
+              نعتذر لكن رفع الفيديوهات سوف يتوقف مؤقتا فقط ليوم 1 يناير القادم وبعد ذلك سوف تتمكن من رفع الفيديوهات بشكل طبيعي
             </button>
           </div>
 
