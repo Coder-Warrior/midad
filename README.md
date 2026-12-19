@@ -1,70 +1,119 @@
-# Getting Started with Create React App
+# مداد \| Midad
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+**مداد** منصة تعليمية ومجتمعية تهدف إلى دعم الطلاب المصريين، وتوفير
+مساحة يشاركوا فيها المعرفة والخبرات، ويساعدوا بعض في رحلة التعلّم.
 
-## Available Scripts
+بدل ما تكون المنصة مجرد مكان لنشر المحتوى، تجمع مداد بين مشاركة المعرفة
+والتفاعل بين الطلاب، بحيث يقدر كل طالب يتعلّم من غيره ويشارك اللي يعرفه.
 
-In the project directory, you can run:
+## ✨ أبرز المميزات
 
-### `npm start`
+-   **المنشورات:** نشر الأفكار والأسئلة والمحتوى التعليمي، مع إمكانية
+    إرفاق الصور.
+-   **الفيديوهات التعليمية:** مشاركة الفيديوهات ومشاهدتها والتفاعل معها.
+-   **التعليقات والردود:** مناقشة المنشورات والفيديوهات وتبادل الأفكار.
+-   **الإعجابات والمفضلة:** التفاعل مع المحتوى والاحتفاظ بالمنشورات
+    والفيديوهات للرجوع إليها لاحقًا.
+-   **الملف الشخصي:** عرض بيانات المستخدم ومساهماته وإدارة محتواه.
+-   **التفاعل بين المستخدمين:** متابعة الحسابات والتعرّف على مساهمات
+    الطلاب الآخرين.
+-   **الإشعارات:** متابعة التنبيهات المتعلقة بالتفاعلات داخل المنصة.
+-   **مساعد ذكي:** الحصول على مساعدة في فهم الأسئلة والموضوعات الدراسية.
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+## 🧰 التقنيات المستخدمة
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+  التقنية                   الاستخدام
+  ------------------------- --------------------------------------------
+  React                     بناء واجهة المستخدم
+  React Router              التنقل وإدارة المسارات
+  Supabase                  قاعدة البيانات والمصادقة والوظائف الخلفية
+  Supabase Edge Functions   تشغيل الوظائف الخلفية، ومنها المساعد الذكي
+  ImageKit                  رفع الصور والفيديوهات وعرض الوسائط
 
-### `npm test`
+## 🚀 تشغيل المشروع محليًا
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+### 1. المتطلبات
 
-### `npm run build`
+تأكد من تثبيت:
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+-   [Node.js](https://nodejs.org/)
+-   npm (يأتي مع Node.js)
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+### 2. تحميل المشروع
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+``` bash
+git clone YOUR_REPOSITORY_URL
+cd YOUR_PROJECT_FOLDER
+```
 
-### `npm run eject`
+استبدل `YOUR_REPOSITORY_URL` برابط المستودع، و`YOUR_PROJECT_FOLDER` باسم
+مجلد المشروع.
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+### 3. تثبيت الحزم
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+``` bash
+npm install
+```
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+### 4. إعداد الخدمات
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+يحتاج المشروع إلى إعداد حسابات وخدمات **Supabase** و**ImageKit** حتى
+تعمل المميزات المرتبطة بقاعدة البيانات والمصادقة والوسائط.
 
-## Learn More
+-   أضف بيانات الاتصال الخاصة بمشروع Supabase إلى إعدادات العميل في
+    المشروع.
+-   أعد إعداد ImageKit باستخدام بيانات مشروعك.
+-   إذا أردت تشغيل المساعد الذكي، أعد نشر Supabase Edge Function الخاصة
+    به وأضف السر `MIDAD_API_KEY` إلى **Supabase Secrets**.
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+> لا تضع مفاتيح سرية أو كلمات مرور داخل مستودع GitHub. استخدم إعدادات
+> البيئة والأسرار المناسبة، ولا تشارك مفاتيح `service_role` أو مفاتيح
+> مزوّدي الخدمات.
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+### 5. تشغيل التطبيق
 
-### Code Splitting
+``` bash
+npm start
+```
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+افتح <http://localhost:3000> في المتصفح.
 
-### Analyzing the Bundle Size
+سيُعاد تحميل التطبيق تلقائيًا عند إجراء تغييرات على ملفات المشروع.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+## 📦 إنشاء نسخة الإنتاج
 
-### Making a Progressive Web App
+لتجهيز المشروع للنشر:
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+``` bash
+npm run build
+```
 
-### Advanced Configuration
+سيُنشئ الأمر مجلد `build` الذي يحتوي على ملفات الإنتاج المحسّنة.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+## 📜 أوامر متاحة
 
-### Deployment
+  -----------------------------------------------------------------------
+  الأمر                               الوظيفة
+  ----------------------------------- -----------------------------------
+  `npm start`                         تشغيل التطبيق في وضع التطوير
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
+  `npm test`                          تشغيل الاختبارات
 
-### `npm run build` fails to minify
+  `npm run build`                     إنشاء نسخة الإنتاج
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+  `npm run eject`                     إخراج إعدادات Create React App ---
+                                      عملية لا يمكن التراجع عنها
+  -----------------------------------------------------------------------
+
+## 🔐 ملاحظات مهمة
+
+-   بعض المميزات لن تعمل قبل ربط المشروع بإعدادات Supabase وImageKit
+    الصحيحة.
+-   يجب إعداد سياسات **Row Level Security (RLS)** والصلاحيات المناسبة في
+    Supabase قبل استخدام قاعدة البيانات في بيئة الإنتاج.
+-   لا ترفع ملفات الأسرار أو مفاتيح API إلى المستودع.
+-   هذا المشروع مبني باستخدام Create React App.
+
+## 📬 عن المشروع
+
+**مداد \| Midad** --- المعرفة تكبر بالمشاركة.
