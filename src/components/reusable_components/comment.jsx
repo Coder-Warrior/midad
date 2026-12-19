@@ -3,7 +3,7 @@ import { Trash, Edit, X, MessageCircle } from "lucide-react";
 import { useState, useEffect } from 'react';
 import { AddCommentValidation } from '../../functions/validation_functions';
 import { supabase } from "../../supabaseClient";
-import '../../styles/comment.css'
+import '../../styles/reusable_styles/comment.css'
 
 export default function Comment({ avatar_url, username, comment_content, comment_id, comment_user_id='', videoId, replies, onDelete, onReply }) {
     const { user_id } = useOutletContext();

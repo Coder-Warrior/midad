@@ -1,0 +1,70 @@
+/* Profile completion styles */
+
+/* تنسيقات إضافية لصفحة إكمال الملف الشخصي */
+.profile-avatar-large {
+    width: 115px;
+    height: 115px;
+    border-style: solid;
+    border-width: 3px;
+    border-color: var(--accent-orange);
+    box-shadow: 0 8px 20px rgba(15, 52, 96, 0.12);
+}
+
+.avatar-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(15, 52, 96, 0.65);
+    color: var(--white);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    font-size: 0.85rem;
+    font-weight: 600;
+    gap: 4px;
+}
+
+.avatar-overlay svg {
+    width: 22px;
+    height: 22px;
+    fill: var(--white) !important;
+}
+
+.profile-avatar-large:hover .avatar-overlay {
+    opacity: 1;
+}
+
+.submit-btn:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.skip-btn {
+    width: 100%;
+    background: transparent;
+    border: none;
+    color: var(--text-muted);
+    font-family: inherit;
+    font-size: 0.92rem;
+    font-weight: 600;
+    margin-top: 16px;
+    padding: 8px;
+    cursor: pointer;
+    transition: color 0.3s ease;
+}
+
+.skip-btn:hover {
+    color: var(--primary-blue);
+    text-decoration: underline;
+}
+
+.skip-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+
+/* Profile completion styles */

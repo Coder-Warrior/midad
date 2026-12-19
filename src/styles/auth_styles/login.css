@@ -1,0 +1,215 @@
+/* Login styles */
+
+.fade-in-item {
+    opacity: 0;
+    animation: fadeInUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    animation-delay: var(--delay, 0s);
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* حقل كلمة المرور: مساحة لزر العين على اليسار */
+.input-group input.has-toggle {
+    padding-left: 45px;
+}
+
+.toggle-password {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    padding: 6px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    transition: background 0.3s ease;
+}
+
+.toggle-password svg {
+    width: 20px;
+    height: 20px;
+    fill: #a0aab5;
+    transition: fill 0.3s ease;
+}
+
+.toggle-password:hover {
+    background: rgba(26, 91, 146, 0.08);
+}
+
+.toggle-password:hover svg {
+    fill: var(--secondary-blue);
+}
+
+/* صف: تذكرني + نسيت كلمة المرور */
+.login-options {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 8px;
+    font-size: 0.9rem;
+}
+
+/* Checkbox مخصص */
+.remember-me {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--text-muted);
+    cursor: pointer;
+    user-select: none;
+    position: relative;
+}
+
+.remember-me input[type="checkbox"] {
+    position: absolute;
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.checkmark {
+    width: 20px;
+    height: 20px;
+    border: 2px solid #e1e5eb;
+    border-radius: 6px;
+    background: var(--white);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+}
+
+.checkmark::after {
+    content: '';
+    width: 5px;
+    height: 10px;
+    border: solid var(--white);
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg) scale(0);
+    margin-top: -2px;
+    transition: transform 0.2s ease;
+}
+
+.remember-me:hover .checkmark {
+    border-color: var(--secondary-blue);
+}
+
+.remember-me input:checked ~ .checkmark {
+    background: linear-gradient(135deg, var(--primary-blue) 0%, var(--secondary-blue) 100%);
+    border-color: var(--secondary-blue);
+}
+
+.remember-me input:checked ~ .checkmark::after {
+    transform: rotate(45deg) scale(1);
+}
+
+.remember-me input:focus-visible ~ .checkmark {
+    box-shadow: 0 0 0 4px rgba(26, 91, 146, 0.15);
+}
+
+/* رابط نسيت كلمة المرور (نفس أسلوب روابط الموقع) */
+.forgot-link {
+    color: var(--secondary-blue);
+    text-decoration: none;
+    font-weight: 600;
+    position: relative;
+    transition: color 0.3s ease;
+}
+
+.forgot-link::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    right: 0;
+    width: 0;
+    height: 2px;
+    background: var(--accent-orange);
+    transition: width 0.3s ease;
+}
+
+.forgot-link:hover {
+    color: var(--accent-orange);
+}
+
+.forgot-link:hover::after {
+    width: 100%;
+}
+
+/* فاصل "أو" */
+.divider {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-top: 25px;
+    color: var(--text-muted);
+    font-size: 0.85rem;
+}
+
+.divider::before,
+.divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, #d5dbe3, transparent);
+}
+
+/* الزر أثناء التحميل (مشترك مع صفحة التحقق، احذفه لو أضفته سابقاً) */
+.submit-btn:disabled {
+    opacity: 0.75;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.submit-btn:disabled:hover {
+    transform: none;
+    background: linear-gradient(135deg, var(--primary-blue) 0%, var(--secondary-blue) 100%);
+    box-shadow: 0 4px 15px rgba(15, 52, 96, 0.2);
+}
+
+.submit-btn:disabled:hover::before {
+    left: -100%;
+}
+
+.btn-loading {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.spinner {
+    width: 18px;
+    height: 18px;
+    border: 3px solid rgba(255, 255, 255, 0.35);
+    border-top-color: var(--white);
+    border-radius: 50%;
+    animation: spin 0.7s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* الشاشات الصغيرة */
+@media (max-width: 480px) {
+    .login-options {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+    }
+}
+
+/* Login styles */

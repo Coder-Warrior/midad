@@ -32,7 +32,7 @@ import {
 } from 'react-router-dom';
 
 import { useNotifications } from '../../hooks/useNotifications';
-import '../../styles/header.css'
+import '../../styles/main_page_styles/header.css'
 
 import midadLogo from '../../imgs/midad_secondry_logo.png';
 

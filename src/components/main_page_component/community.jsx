@@ -2,10 +2,9 @@
 import VideoCard from "../reusable_components/long_video_card";
 import { useEffect, useState } from "react";
 import { supabase } from "../../supabaseClient";
+import '../../styles/main_page_styles/community.css'
 
 export default function Community({ videos }) {
-    const [long_videos, set_long_videos] = useState([])
-
     useEffect(() => {
         const fetchVideos = async () => {
 

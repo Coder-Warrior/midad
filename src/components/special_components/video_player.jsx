@@ -4,7 +4,7 @@ import {
   Video,
 } from "@videojs/react/video";
 import PlayerControllers from "./player_controllers.jsx";
-import '../../styles/video-player.css';
+import '../../styles/special_styles/video-player.css';
 
 export default function MidadVideoPlayer({ videoUrl, videoId }) {
 

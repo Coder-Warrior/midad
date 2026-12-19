@@ -1,0 +1,237 @@
+
+
+
+/* upload guide stlyes */
+
+/* استيراد الخط من ملف الـ main page لضمان التوافق */
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap');
+
+.upload-guide-wrapper {
+  /* استخدام نفس ألوان الـ main page */
+  --primary: #397b69;
+  --primary-dark: #285e50;
+  --orange: #e68b68;
+  --bg-light: #f8faf9;
+  --text-main: #29362f;
+  --text-muted: #89968f;
+  --border-color: #edf0ee;
+
+  min-height: 100vh;
+  background-color: var(--bg-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  font-family: 'Cairo', sans-serif;
+  direction: rtl;
+  padding: 40px 20px;
+}
+
+/* --- الخلفية المتحركة --- */
+.upload-bg-animation {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.upload-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(100px);
+  opacity: 0.15;
+  animation: floatOrb 12s infinite alternate ease-in-out;
+}
+
+.orb-green {
+  width: 500px; height: 500px;
+  background: var(--primary);
+  top: -150px; right: -100px;
+}
+
+.orb-orange {
+  width: 400px; height: 400px;
+  background: var(--orange);
+  bottom: -100px; left: -100px;
+  animation-delay: -5s;
+}
+
+@keyframes floatOrb {
+  0% { transform: translate(0, 0) scale(1); }
+  100% { transform: translate(40px, 60px) scale(1.1); }
+}
+
+/* --- الحاوية الرئيسية --- */
+.upload-container {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 1000px;
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  border-radius: 32px;
+  padding: 50px;
+  box-shadow: 0 25px 60px rgba(15, 52, 96, 0.08);
+  animation: containerEnter 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes containerEnter {
+  from { opacity: 0; transform: translateY(30px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* --- رأس الصفحة --- */
+.upload-header {
+  text-align: center;
+  margin-bottom: 45px;
+}
+
+.upload-badge {
+  display: inline-block;
+  padding: 6px 16px;
+  border-radius: 30px;
+  background: rgba(57, 123, 105, 0.1);
+  color: var(--primary);
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 1px;
+  margin-bottom: 20px;
+}
+
+.upload-header h1 {
+  font-size: 2.2rem;
+  font-weight: 800;
+  color: var(--text-main);
+  margin-bottom: 12px;
+}
+
+.upload-header p {
+  font-size: 1rem;
+  color: var(--text-muted);
+  max-width: 500px;
+  margin: 0 auto;
+  line-height: 1.6;
+}
+
+/* --- شبكة الخيارات --- */
+.upload-options-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+/* --- بطاقة الخيار --- */
+.upload-card {
+  position: relative;
+  background: #ffffff;
+  border: 1px solid var(--border-color);
+  border-radius: 20px;
+  padding: 24px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  overflow: hidden;
+}
+
+/* خط مضيء يظهر في أعلى البطاقة عند التمرير */
+.upload-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 4px;
+  background: var(--accent-color);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.upload-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 35px -10px rgba(15, 52, 96, 0.15);
+  border-color: transparent;
+}
+
+.upload-card:hover::before {
+  opacity: 1;
+}
+
+.upload-card.hovered {
+  background: #fcfdfd;
+}
+
+/* أيقونة البطاقة */
+.upload-card-icon-wrapper {
+  width: 60px;
+  height: 60px;
+  border-radius: 16px;
+  display: grid;
+  place-items: center;
+  transition: transform 0.3s ease;
+}
+
+.upload-card:hover .upload-card-icon-wrapper {
+  transform: scale(1.1) rotate(-5deg);
+}
+
+/* محتوى البطاقة */
+.upload-card-content h3 {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--text-main);
+  margin-bottom: 6px;
+}
+
+.upload-card-content p {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  line-height: 1.6;
+}
+
+/* زر الإجراء في البطاقة */
+.upload-card-action {
+  margin-top: auto;
+  padding-top: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--accent-color);
+  opacity: 0.7;
+  transition: all 0.3s ease;
+}
+
+.upload-card:hover .upload-card-action {
+  opacity: 1;
+}
+
+.arrow-icon {
+  transition: transform 0.3s ease;
+}
+
+.upload-card:hover .arrow-icon {
+  transform: translateX(-5px); /* يتحرك لليسار في الـ RTL */
+}
+
+/* --- التجاوب (Responsive) --- */
+@media (max-width: 768px) {
+  .upload-container {
+    padding: 30px 20px;
+    border-radius: 24px;
+  }
+
+  .upload-header h1 {
+    font-size: 1.8rem;
+  }
+
+  .upload-options-grid {
+    grid-template-columns: 1fr; /* عمود واحد على الموبايل */
+  }
+
+}
+
+/* upload guide styles */

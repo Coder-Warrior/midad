@@ -1,4 +1,5 @@
 import { useNavigate } from "react-router-dom";
+import '../../styles/reusable_styles/video-card-styles.css'
 function calculateTime(duration) {
     let minutes = 0;
     let seconds = duration % 60

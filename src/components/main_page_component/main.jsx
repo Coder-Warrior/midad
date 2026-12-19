@@ -4,7 +4,7 @@ import { useOutletContext } from "react-router-dom";
 import { supabase } from "../../supabaseClient";
 import Header from './header'
 import Community from "./community";
-import Loading from "../loading";
+import Loading from "../reusable_components/loading";
 /* =========================
    MAIN COMPONENT
 ========================= */
