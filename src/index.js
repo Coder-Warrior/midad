@@ -71,6 +71,7 @@ root.render(
       <Route element={<EmailVerificationProtection />}>
        <Route path="/email-verification" element={<EmailVerification />} />      
       </Route>
+
      <Route path="/email-search" element={<EmailSearch />} />
      <Route path="/password-reset" element={<PasswordReset />} />
      <Route path="*" element={<NotFound />} />

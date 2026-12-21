@@ -1,9 +1,10 @@
-import React, { useState, useEffect } from 'react';
+
+import { useState, useEffect } from 'react';
 import logo from '../../imgs/midad_secondry_logo.png';
 import { supabase } from '../../supabaseClient.js';
 import { EmailVerificationValidation } from '../../functions/validation_functions.js';
-import { useLocation } from 'react-router-dom';
-import '../../styles/auth_styles/email_verification.css'
+import { useNavigate, useOutletContext } from 'react-router-dom';
+import '../../styles/auth_styles/email_verification.css';
 
 export default function EmailVerification() {
     const [verificationCode, setVerificationCode] = useState('');
@@ -14,139 +15,161 @@ export default function EmailVerification() {
     const [isVerified, setIsVerified] = useState(false);
     const [isSubmitting, setIsSubmitting] = useState(false);
 
-    const location = useLocation();
+    const navigate = useNavigate();
 
-    const pendingPasswordReset = Boolean(
-        sessionStorage.getItem('pending-password-reset')
-    );
+    const { pendingAuth } = useOutletContext();
 
-    const pendingVerification = Boolean(
-        sessionStorage.getItem('pending-email-verification')
-    );
+    const email = pendingAuth.email;
+    const authType = pendingAuth.type;
 
-    const email_alternate = sessionStorage.getItem('pending-email-verification')    
-
-    const email = location.state?.email || email_alternate || '';
+    const isPasswordReset = authType === 'recovery';
 
     useEffect(() => {
-            if (errorMessage) {
-                const timer = setTimeout(() => {
-                    setErrorMessage('');
-                }, 3000);
-                return () => clearTimeout(timer);
-            }
+        if (!errorMessage) return;
+
+        const timer = setTimeout(() => {
+            setErrorMessage('');
+        }, 3000);
+
+        return () => clearTimeout(timer);
     }, [errorMessage]);
 
     // عدّاد إعادة الإرسال
     useEffect(() => {
         if (cooldown <= 0) return;
-        const timer = setTimeout(() => setCooldown((c) => c - 1), 1000);
+
+        const timer = setTimeout(
+            () => setCooldown((c) => c - 1),
+            1000
+        );
+
         return () => clearTimeout(timer);
     }, [cooldown]);
-    
-    // إخفاء رسالة النجاح تلقائياً
+
     useEffect(() => {
-        if (successMessage) {
-            const timer = setTimeout(() => setSuccessMessage(''), 3000);
-            return () => clearTimeout(timer);
-        }
+        if (!successMessage) return;
+
+        const timer = setTimeout(
+            () => setSuccessMessage(''),
+            3000
+        );
+
+        return () => clearTimeout(timer);
     }, [successMessage]);
 
     const handleFormSubmission = async (e) => {
         e.preventDefault();
-        const validationError = EmailVerificationValidation(verificationCode);
+
+        if (isSubmitting || isVerified) return;
+
+        const validationError = EmailVerificationValidation(
+            verificationCode
+        );
+
         if (validationError) {
             setErrorMessage(validationError);
             return;
         }
 
-        setIsSubmitting(true); 
+        setIsSubmitting(true);
 
-        if (pendingVerification) {
-        const { error: verificationError } = await supabase.auth.verifyOtp({
-            email,
-            token: verificationCode,
-            type: 'signup'
-        });
-
-         if (verificationError) {
-            setErrorMessage("رمز غير صالح");
-            setIsSubmitting(false); 
-         } else {
-            sessionStorage.removeItem(
-                'pending-email-verification'
-            );
-
-            console.log('user verified successfully');
-            setIsVerified(true);
-            setIsSubmitting(false); 
-         }
-        } else if (pendingPasswordReset) {
-            const { error: verificationError } = await supabase.auth.verifyOtp({
-                email,
-                token: verificationCode,
-                type: 'recovery'
-            });
+        try {
+            const { data, error: verificationError } =
+                await supabase.auth.verifyOtp({
+                    email,
+                    token: verificationCode,
+                    type: authType
+                });
 
             if (verificationError) {
-            setErrorMessage("رمز غير صالح");
-            setIsSubmitting(false); 
-            } else {
-            console.log('user verified successfully');
-            setIsVerified(true);
-            setIsSubmitting(false); 
-             sessionStorage.removeItem(
-                 'pending-email-verification'
-             );
-             sessionStorage.removeItem(
-                 'pending-password-reset'
-             );
-            sessionStorage.setItem('able_to_reset_password', 'true');
+                setErrorMessage('رمز التحقق غير صالح أو انتهت صلاحيته.');
+                return;
             }
+
+            if (authType === 'recovery' && !data.session) {
+                setErrorMessage('تعذر إنشاء جلسة استعادة كلمة المرور.');
+                return;
+            }
+
+            // حذف بيانات العملية بعد نجاح التحقق
+            localStorage.removeItem('auth-pending');
+
+            setIsVerified(true);
+            setVerificationCode('');
+
+            if (authType === 'signup') {
+                navigate('/profile_completion', { replace: true });
+            } else if (authType === 'recovery') {
+                navigate('/password-reset', {
+                    replace: true,
+                    state: { recoveryVerified: true }
+                });
+            }
+
+        } catch (error) {
+            setErrorMessage(
+                'حدث خطأ غير متوقع أثناء التحقق، يرجى المحاولة مرة أخرى.'
+            );
+        } finally {
+            setIsSubmitting(false);
         }
-
-
-    }
+    };
 
     const handleResend = async () => {
-    if (cooldown > 0 || isResending) return;
-    if (isVerified) {
-        setErrorMessage('تم التحقق من الحساب بالفعل.');
-        setIsVerified(true);
-        return;
-    }
+        if (cooldown > 0 || isResending || isVerified) return;
 
-    if (!email) {
-        setErrorMessage('البريد الإلكتروني غير موجود، يرجى العودة وإعادة التسجيل.');
-        return;
-    }
+        setIsResending(true);
 
-    setIsResending(true);
-    if (pendingPasswordReset) {
-     const { error } = await supabase.auth.resetPasswordForEmail(email, {});
-     setIsResending(false);
-  
-      if (error) {
-          setErrorMessage(error.message);
-      } else {
-          setSuccessMessage('تم إرسال رمز جديد إلى بريدك الإلكتروني.');
-          setCooldown(60);
-      }   
-    } else {
-      const { error } = await supabase.auth.resend({
-          type: 'signup',
-          email,
-      });
-      setIsResending(false);
-  
-      if (error) {
-          setErrorMessage(error.message);
-      } else {
-          setSuccessMessage('تم إرسال رمز جديد إلى بريدك الإلكتروني.');
-          setCooldown(60);
-      }   
-    }
-};
+        try {
+            let error;
+
+            if (authType === 'recovery') {
+                const response =
+                    await supabase.auth.resetPasswordForEmail(email);
+
+                error = response.error;
+
+            } else if (authType === 'signup') {
+                const response = await supabase.auth.resend({
+                    type: 'signup',
+                    email
+                });
+
+                error = response.error;
+            }
+
+            if (error) {
+                setErrorMessage(
+                error.message.includes('For security purposes, you can only request this after 49 seconds') ? "الرجاء الانتظار قليلا قبل اعادة لارسال" :
+                'حدث خطأ أثناء إعادة إرسال الرمز، يرجى المحاولة مرة أخرى.'
+                );
+                return;
+            }
+
+            localStorage.setItem(
+                'auth-pending',
+                JSON.stringify({
+                    ...pendingAuth,
+                    createdAt: Date.now()
+                })
+            );
+
+            setSuccessMessage(
+                'تم إرسال رمز جديد إلى بريدك الإلكتروني.'
+            );
+
+            setVerificationCode('');
+            setCooldown(60);
+
+        } catch (error) {
+            setErrorMessage(
+                error.message.includes('For security purposes, you can only request this after 49 seconds') ? "الرجاء الانتظار قليلا قبل اعادة لارسال" :
+                'حدث خطأ أثناء إعادة إرسال الرمز، يرجى المحاولة مرة أخرى.'
+            );
+        } finally {
+            setIsResending(false);
+        }
+    };
 
     return (
         <div className="sign-up-page">
@@ -160,61 +183,101 @@ export default function EmailVerification() {
                     <img src={logo} alt="شعار مداد" />
                 </div>
 
-                <h2>تأكيد البريد الإلكتروني</h2>
+                <h2>
+                    {isPasswordReset
+                        ? 'استعادة كلمة المرور'
+                        : 'تأكيد البريد الإلكتروني'}
+                </h2>
+
                 <p className="subtitle">
-                    لقد ارسلنا رمز الى هذا البريد الالكتروني للتأكد من ملكيتك له اذا كنت انت صاحب البريد الرجاء ادخال الرمز المرسل <br/>
-                    <strong>ملحوظة اذا لم تجد الرمز المرسل في ال inbox الرجاء تفقد ال spam "الرساءل الغير مرغوب فيها"</strong>
+                    {isPasswordReset
+                        ? 'لقد أرسلنا رمزًا إلى بريدك الإلكتروني للتحقق من ملكيتك له وإعادة تعيين كلمة المرور.'
+                        : 'لقد أرسلنا رمزًا إلى بريدك الإلكتروني للتأكد من ملكيتك له. يرجى إدخال الرمز المرسل.'}
+
+                    <br />
+
+                    <strong>
+                        ملحوظة: إذا لم تجد الرمز في Inbox، يرجى تفقد Spam "الرسائل غير المرغوب فيها".
+                    </strong>
                 </p>
 
-                {errorMessage && <div className="error-message">{errorMessage}</div>}
-                {successMessage && <div className="success-message">{successMessage}</div>}
+                {errorMessage && (
+                    <div className="error-message">
+                        {errorMessage}
+                    </div>
+                )}
 
-                <form className="verification-form" onSubmit={(e) => handleFormSubmission(e)}>
+                {successMessage && (
+                    <div className="success-message">
+                        {successMessage}
+                    </div>
+                )}
+
+                <form
+                    className="verification-form"
+                    onSubmit={handleFormSubmission}
+                >
                     <div className="input-group">
-                        <input 
-                            type="number" 
-                            placeholder="أدخل رمز التحقق" 
+                        <input
+                            type="text"
+                            inputMode="numeric"
+                            placeholder="أدخل رمز التحقق"
                             value={verificationCode}
-                            onChange={(e) => setVerificationCode(e.target.value)} 
+                            onChange={(e) =>
+                                setVerificationCode(e.target.value)
+                            }
+                            disabled={isVerified || isSubmitting}
                         />
-                        <svg className="input-icon" viewBox="0 0 24 24">
+
+                        <svg
+                            className="input-icon"
+                            viewBox="0 0 24 24"
+                        >
                             <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
                         </svg>
                     </div>
 
-                <button
-                    type="submit"
-                    className="submit-btn"
-                    disabled={isSubmitting || isVerified}
-                >
-                    {isSubmitting ? (
-                        <span className="btn-loading">
-                            <span className="spinner"></span>
-                            جاري التحقق...
-                        </span>
-                    ) : isVerified ? (
-                        'تم التأكيد ✓'
-                    ) : (
-                        'تأكيد الحساب'
-                    )}
-                </button>
+                    <button
+                        type="submit"
+                        className="submit-btn"
+                        disabled={isSubmitting || isVerified}
+                    >
+                        {isSubmitting ? (
+                            <span className="btn-loading">
+                                <span className="spinner"></span>
+                                جاري التحقق...
+                            </span>
+                        ) : isVerified ? (
+                            'تم التحقق ✓'
+                        ) : (
+                            isPasswordReset
+                                ? 'التحقق من الرمز'
+                                : 'تأكيد الحساب'
+                        )}
+                    </button>
                 </form>
 
-            <p className="login-link">
-                لم تستلم الرمز؟{' '}
-                <button
-                    type="button"
-                    className="resend-btn"
-                    onClick={handleResend}
-                    disabled={cooldown > 0 || isResending}
-                >
-                    {isResending
-                        ? 'جاري الإرسال...'
-                        : cooldown > 0
-                        ? `إعادة الإرسال بعد ${cooldown} ث`
-                        : 'إعادة الإرسال'}
-                </button>
-            </p>
+                {!isVerified && (
+                    <p className="login-link">
+                        لم تستلم الرمز؟{' '}
+
+                        <button
+                            type="button"
+                            className="resend-btn"
+                            onClick={handleResend}
+                            disabled={
+                                cooldown > 0 ||
+                                isResending
+                            }
+                        >
+                            {isResending
+                                ? 'جاري الإرسال...'
+                                : cooldown > 0
+                                ? `إعادة الإرسال بعد ${cooldown} ث`
+                                : 'إعادة الإرسال'}
+                        </button>
+                    </p>
+                )}
             </div>
         </div>
     );

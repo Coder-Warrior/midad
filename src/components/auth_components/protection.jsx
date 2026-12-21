@@ -15,7 +15,6 @@ export default function ProtectedComponent() {
 
     const [onlineUsers, setOnlineUsers] = useState([]);
 
-    const ableToReset = sessionStorage.getItem('able_to_reset_password');
     const location = useLocation();
 
 
@@ -356,16 +355,22 @@ export default function ProtectedComponent() {
     if (loading) return <Loading />;
 
 
-    // إعادة التوجيه لصفحة استعادة كلمة المرور
-    if (ableToReset === 'true') {
-        return <Navigate to="/password-reset" replace />;
-    }
-
-
     // المستخدم غير مسجل
     if (!session) {
         return <Navigate to="/login" replace />;
     }
+
+    if (!session.user.email_confirmed_at) {
+    const pendingAuth = JSON.parse(
+        localStorage.getItem('auth-pending') || 'null'
+    );
+
+    if (pendingAuth?.type === 'signup') {
+        return <Navigate to="/email-verification" replace />;
+    }
+
+    return <Navigate to="/login" replace />;
+}
 
 
     // انتظار بيانات المستخدم
@@ -375,7 +380,7 @@ export default function ProtectedComponent() {
     // التحقق من إكمال بيانات الحساب
     const isCompleted = session.user?.user_metadata?.onboarding_completed;
 
-    if (!isCompleted && location.pathname !== '/profile-completion') {
+    if (isCompleted === false && location.pathname !== '/profile-completion') {
 
         return <Navigate to="/profile-completion" replace />;
 

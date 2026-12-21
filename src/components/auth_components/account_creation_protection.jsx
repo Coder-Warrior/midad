@@ -1,3 +1,4 @@
+
 import { useState, useEffect } from 'react';
 import { supabase } from '../../supabaseClient.js';
 import { Navigate, Outlet } from 'react-router-dom';
@@ -7,70 +8,126 @@ export default function AccountCreationProtection() {
     const [session, setSession] = useState(null);
     const [loading, setIsLoading] = useState(true);
 
-    const pendingVerification = Boolean(
-        sessionStorage.getItem('pending-email-verification')
-    );
-    const pendingPasswordReset = Boolean(
-        sessionStorage.getItem('pending-password-reset')
-    );
-
-    const ableToReset = sessionStorage.getItem('able_to_reset_password');
-
+    const [pendingAuth, setPendingAuth] = useState(null);
 
     useEffect(() => {
+        let mounted = true;
+
         const fetchingSession = async () => {
             try {
-                const { data: { session }, error } = await supabase.auth.getSession();
+                const {
+                    data: { session },
+                    error
+                } = await supabase.auth.getSession();
 
                 if (error) {
-                    console.error('error in trying to get session', error.code);
-                    setIsLoading(false);
+                    console.error(
+                        'Error getting session:',
+                        error.message
+                    );
+
+                    if (mounted) {
+                        setSession(null);
+                    }
+
                     return;
                 }
 
-                setSession(session);
-                setIsLoading(false);
+                if (mounted) {
+                    setSession(session);
+                }
 
-            } catch (e) {
-                console.error('exception in trying to get session', e.code);
-                setIsLoading(false);
+            } catch (error) {
+                console.error(
+                    'Exception getting session:',
+                    error.message
+                );
+
+                if (mounted) {
+                    setSession(null);
+                }
+
             } finally {
-                setIsLoading(false);
+                if (mounted) {
+                    setIsLoading(false);
+                }
             }
         };
 
         fetchingSession();
 
-        const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, session) => {
+        const {
+            data: { subscription }
+        } = supabase.auth.onAuthStateChange((_event, session) => {
+            if (!mounted) return;
+
             setSession(session);
         });
 
-        return () => subscription.unsubscribe();
+        return () => {
+            mounted = false;
+            subscription.unsubscribe();
+        };
 
     }, []);
 
-    if (loading) {
-        return <Loading />
-    } 
 
-    if (ableToReset) {
-        return <Navigate to="/password-reset" replace />;
-    }
+    // قراءة بيانات عملية التحقق المعلقة
+    useEffect(() => {
+        try {
+            const storedData = localStorage.getItem('auth-pending');
 
-    if (!session) {
-        if (pendingVerification || pendingPasswordReset) {
-           return <Navigate to="email-verification" />;
+            if (!storedData) {
+                setPendingAuth(null);
+                return;
+            }
+
+            const parsedData = JSON.parse(storedData);
+
+            const isValid =
+                parsedData.email &&
+                ['signup', 'recovery'].includes(parsedData.type) &&
+                typeof parsedData.createdAt === 'number' &&
+                Date.now() - parsedData.createdAt >= 0 &&
+                Date.now() - parsedData.createdAt <= 5 * 60 * 1000;
+
+            if (!isValid) {
+                localStorage.removeItem('auth-pending');
+                setPendingAuth(null);
+                return;
+            }
+
+            setPendingAuth(parsedData);
+
+        } catch {
+            localStorage.removeItem('auth-pending');
+            setPendingAuth(null);
         }
-        return <Outlet></Outlet>;
-    } 
 
-    if (session) {
-        return <Navigate to="/" replace />
+    }, []);
+
+
+    if (loading) {
+        return <Loading />;
     }
 
-    if (session) {
-        return <Navigate to="/" replace />
+
+    // لا توجد جلسة: السماح بإنشاء الحساب أو تسجيل الدخول
+    if (!session) {
+        return <Outlet />;
     }
 
-    return <Outlet></Outlet>;
+
+    // البريد الإلكتروني غير مؤكد
+    if (!session.user.email_confirmed_at) {
+
+        if (pendingAuth?.type === 'signup') {
+            return <Navigate to="/email-verification" replace />;
+        }
+
+        return <Navigate to="/login" replace />;
+    }
+
+
+    return <Navigate to="/" replace />;
 }

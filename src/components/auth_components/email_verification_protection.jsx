@@ -4,17 +4,52 @@ import { supabase } from '../../supabaseClient.js';
 import { Navigate, Outlet } from 'react-router-dom';
 import Loading from '../reusable_components/loading.jsx';
 
+const AUTH_PENDING_KEY = 'auth-pending';
+const AUTH_PENDING_DURATION = 5 * 60 * 1000;
+
 export default function EmailVerificationProtection() {
     const [session, setSession] = useState(null);
+    const [pendingAuth, setPendingAuth] = useState(null);
     const [loading, setLoading] = useState(true);
 
-    const ableToReset = sessionStorage.getItem('able_to_reset_password');
-
     useEffect(() => {
-
         let mounted = true;
 
+        const getPendingAuth = () => {
+            try {
+                const storedData = localStorage.getItem(AUTH_PENDING_KEY);
+
+                if (!storedData) return null;
+
+                const parsedData = JSON.parse(storedData);
+
+                const isValid =
+                    parsedData.email &&
+                    ['signup', 'recovery'].includes(parsedData.type) &&
+                    typeof parsedData.createdAt === 'number' &&
+                    Date.now() - parsedData.createdAt >= 0 &&
+                    Date.now() - parsedData.createdAt <= AUTH_PENDING_DURATION;
+
+                if (!isValid) {
+                    localStorage.removeItem(AUTH_PENDING_KEY);
+                    return null;
+                }
+
+                return parsedData;
+
+            } catch {
+                localStorage.removeItem(AUTH_PENDING_KEY);
+                return null;
+            }
+        };
+
         const fetchSession = async () => {
+            const pending = getPendingAuth();
+
+            if (!mounted) return;
+
+            setPendingAuth(pending);
+
             const { data, error } = await supabase.auth.getSession();
 
             if (!mounted) return;
@@ -34,8 +69,9 @@ export default function EmailVerificationProtection() {
         const {
             data: { subscription }
         } = supabase.auth.onAuthStateChange((_event, session) => {
+            if (!mounted) return;
+
             setSession(session);
-            setLoading(false);
         });
 
         return () => {
@@ -48,26 +84,13 @@ export default function EmailVerificationProtection() {
         return <Loading />;
     }
 
-    const pendingVerification = Boolean(
-        sessionStorage.getItem('pending-email-verification')
-    );
-    const pendingPasswordReset = Boolean(
-        sessionStorage.getItem('pending-password-reset')
-    );
-
-    if (ableToReset) {
-        return <Navigate to="/password-reset" replace />;
-    }
-
-    if (!session) {
-        if (pendingVerification || pendingPasswordReset) {
-           return <Outlet />;
-        }
+    if (!pendingAuth) {
         return <Navigate to="/login" replace />;
-    } 
-
-    if (session) {
-        return <Navigate to="/" replace />
     }
 
+    if (session && pendingAuth.type === 'signup') {
+        return <Navigate to="/" replace />;
+    }
+
+    return <Outlet context={{ pendingAuth }} />;
 }

@@ -23,44 +23,53 @@ export default function EmailSearch() {
     }
   }, [cooldown]);
 
-  const handleSearch = async (e) => {
+const handleSearch = async (e) => {
     e.preventDefault();
-    
-    // منع الإرسال إذا كان الزر في حالة تحميل أو في فترة الانتظار
-    if (isLoading || cooldown > 0) return;
+
+    if (isLoading) return;
 
     setErrorMessage('');
     setSuccessMessage('');
 
+    const normalizedEmail = email.trim().toLowerCase();
+
     const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
-    const isEmailValid = emailRegex.test(email.trim());
 
-    if (isEmailValid) {
-      setIsLoading(true);
+    if (!emailRegex.test(normalizedEmail)) {
+        setErrorMessage('يرجى إدخال بريد إلكتروني صالح');
+        return;
+    }
 
-      try {
-        const { error } = await supabase.auth.resetPasswordForEmail(email, {});
+    setIsLoading(true);
+
+    try {
+        const { error } = await supabase.auth.resetPasswordForEmail(
+            normalizedEmail
+        );
 
         if (error) {
-          setErrorMessage(error.message);
-        } else {
-         sessionStorage.setItem(
-             'pending-password-reset',
-             true
-         );
-          setSuccessMessage('تم إرسال كود استعادة كلمة المرور إلى بريدك الإلكتروني.');
-          setCooldown(60); 
-          navigate('/email-verification', { state: { email } })
+            setErrorMessage(error.message);
+            return;
         }
-      } catch (e) {
+
+        // حفظ بيانات عملية استعادة كلمة المرور
+        localStorage.setItem(
+            'auth-pending',
+            JSON.stringify({
+                email: normalizedEmail,
+                type: 'recovery',
+                createdAt: Date.now()
+            })
+        );
+
+        navigate('/email-verification');
+
+    } catch (error) {
         setErrorMessage('حدث خطأ غير متوقع. يرجى المحاولة مرة أخرى.');
-      } finally {
+    } finally {
         setIsLoading(false);
-      }
-    } else {
-      setErrorMessage("يرجى ادخال بريد الكتروني صالح");
     }
-  };
+};
 
   return (
     <div className="auth-page-wrapper">

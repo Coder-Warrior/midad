@@ -24,10 +24,12 @@ export default function Login() {
             }
     }, [errorMessage]);
 
+
     const handleFormSubmission = async (e) => {
         e.preventDefault();
-
+    
         const errors = LoginValidation(email, password);
+    
         if (errors.email || errors.password) {
             if (errors.email) {
                 setErrorMessage(errors.email);
@@ -37,34 +39,46 @@ export default function Login() {
                 return;
             }
         }
-
+    
         setIsSubmitting(true);
-
-        const { data: loginData, error: loginError } = await supabase.auth.signInWithPassword({
-            email,
-            password,
-        })
-
+    
+        const { data: loginData, error: loginError } =
+            await supabase.auth.signInWithPassword({
+                email,
+                password
+            });
+    
         if (loginError) {
-            if (loginError?.code === 'email_not_confirmed') {
+            if (loginError.code === 'email_not_confirmed') {
+    
+                localStorage.setItem(
+                    'auth-pending',
+                    JSON.stringify({
+                        email,
+                        type: 'signup',
+                        createdAt: Date.now()
+                    })
+                );
+    
+                navigate('/email-verification');
+            } else if (
+                loginError.message === 'Invalid login credentials'
+            ) {
+                setErrorMessage('يرجى إدخال بيانات صحيحة');
+            } else {
                 setErrorMessage(loginError.message);
-                sessionStorage.setItem(
-                'pending-email-verification',
-                 email
-                 );
-                navigate('/email-verification', { state: { email } });
-            } else if (loginError.message === "Invalid login credentials") {
-                setErrorMessage("يرجى ادخال بيانات صحيحه");
             }
+    
             setIsSubmitting(false);
+            return;
         }
-
-        if (loginData.user) {
+    
+        if (loginData?.user) {
             setIsSubmitting(false);
             navigate('/');
         }
+    };
 
-} ;
 
     return (
         <div className="sign-up-page">

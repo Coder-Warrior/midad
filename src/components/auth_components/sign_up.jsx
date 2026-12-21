@@ -40,25 +40,39 @@ export default function SignUp() {
         }
    }        
 
-    async function handleSubmit(e) {
-        e.preventDefault();
-        const validationError = SignUpValidation({username, email, password, avatarFile});
-        if (validationError.username || validationError.email || validationError.password || validationError.avatarFile) {
-            if (validationError.username) {
-                setErrorMessage(validationError.username);
-            } else if (validationError.email) {
-                setErrorMessage(validationError.email);
-            } else if (validationError.password) {
-                setErrorMessage(validationError.password);
-            }  else if (validationError.avatarFile) {
-                setErrorMessage(validationError.avatarFile);
-            }
-            return;
+
+async function handleSubmit(e) {
+    e.preventDefault();
+
+    const validationError = SignUpValidation({
+        username,
+        email,
+        password,
+        avatarFile
+    });
+
+    if (
+        validationError.username ||
+        validationError.email ||
+        validationError.password ||
+        validationError.avatarFile
+    ) {
+        if (validationError.username) {
+            setErrorMessage(validationError.username);
+        } else if (validationError.email) {
+            setErrorMessage(validationError.email);
+        } else if (validationError.password) {
+            setErrorMessage(validationError.password);
+        } else if (validationError.avatarFile) {
+            setErrorMessage(validationError.avatarFile);
         }
+        return;
+    }
 
-        setIsSubmitting(true);
+    setIsSubmitting(true);
 
-        const { data: authData, error: authError } = await supabase.auth.signUp({
+    const { data: authData, error: authError } =
+        await supabase.auth.signUp({
             email,
             password,
             options: {
@@ -69,32 +83,43 @@ export default function SignUp() {
             }
         });
 
-        if (authError) {
-            if (authError.message.includes("User already registered")) {
-                setErrorMessage("هذا المستخدم موجود بالفعل");
-            } else {
-                setErrorMessage(authError.message);
-            }
-            setIsSubmitting(false);
-            return;
+    if (authError) {
+        if (authError.message.includes("User already registered")) {
+            setErrorMessage("هذا المستخدم موجود بالفعل");
+        } else {
+            setErrorMessage(authError.message);
         }
-
-        if (authData?.user && authData.user.identities?.length === 0) {
-            setErrorMessage("حدثت مشكلة يرجى المحاولة لاحقا");
-            setIsSubmitting(false);
-            return;
-        }
-
-        sessionStorage.setItem(
-            'pending-email-verification',
-            authData.user.email
-        );
 
         setIsSubmitting(false);
-
-        navigate('/email-verification', { state: { email } });
-
+        return;
     }
+
+    if (authData?.user?.identities?.length === 0) {
+        setErrorMessage("حدثت مشكلة يرجى المحاولة لاحقا");
+        setIsSubmitting(false);
+        return;
+    }
+
+    if (!authData?.user?.email) {
+        setErrorMessage("حدثت مشكلة يرجى المحاولة لاحقا");
+        setIsSubmitting(false);
+        return;
+    }
+
+    localStorage.setItem(
+        'auth-pending',
+        JSON.stringify({
+            email: authData.user.email,
+            type: 'signup',
+            createdAt: Date.now()
+        })
+    );
+
+    setIsSubmitting(false);
+
+    navigate('/email-verification');
+}
+
 
     return (
         <div className="sign-up-page">
