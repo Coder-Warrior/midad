@@ -258,14 +258,6 @@ export default function Login() {
                     <span>أو</span>
                 </div>
 
-                <p className="login-link fade-in-item" style={{ '--delay': '0.75s' }}>
-                    ليس لديك حساب؟ <Link to="/sign-up">أنشئ حساباً جديداً</Link>
-                </p>
-
-                <div className="divider fade-in-item" style={{ '--delay': '0.85s' }}>
-                    <span>أو</span>
-                </div>
-
                 {demoAccounts.length > 0 && <button
                     type="button"
                     className="guest-login-btn fade-in-item"
@@ -353,6 +345,14 @@ export default function Login() {
                         )}
                     </div>
                 )}
+
+                <div className="divider fade-in-item" style={{ '--delay': '0.85s' }}>
+                    <span>أو</span>
+                </div>
+
+                <p className="login-link fade-in-item" style={{ '--delay': '0.75s' }}>
+                    ليس لديك حساب؟ <Link to="/sign-up">أنشئ حساباً جديداً</Link>
+                </p>
 
             </div>
         </div>
