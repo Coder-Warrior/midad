@@ -3,6 +3,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import logo from '../../imgs/midad_secondry_logo.png';
 import { supabase } from '../../supabaseClient.js';
 import { LoginValidation } from '../../functions/validation_functions.js';
+import Loading from '../reusable_components/loading.jsx';
 import '../../styles/auth_styles/login.css'
 
 export default function Login() {
@@ -15,6 +16,13 @@ export default function Login() {
 
     const [showPassword, setShowPassword] = useState(false);
 
+    const [showDemoAccounts, setShowDemoAccounts] = useState(false);
+    const [selectedDemoAccount, setSelectedDemoAccount] = useState(null);
+    const [demoAccounts, setDemoAccounts] = useState([]);
+    const [loading, setIsLoading] = useState(true);
+
+    console.log(demoAccounts)
+
     useEffect(() => {
             if (errorMessage) {
                 const timer = setTimeout(() => {
@@ -24,6 +32,27 @@ export default function Login() {
             }
     }, [errorMessage]);
 
+
+    useEffect(() => {
+        const getDemoAccounts = async () => {
+            const { data, error } = await supabase.from('profiles').select('*')
+            .eq('is_demo', 'true')
+            .order('username', { ascending: true });
+            
+            if (error) {
+                console.error(`error in getting demo accounts: ${error.message}`);
+                setIsLoading(false);
+                return;
+            }
+
+            setDemoAccounts(data);
+            setIsLoading(false);
+            return;
+        }
+
+      getDemoAccounts();
+
+    }, []);
 
     const handleFormSubmission = async (e) => {
         e.preventDefault();
@@ -80,8 +109,71 @@ export default function Login() {
     };
 
 
+    const handleDemoLogin = async (account) => {
+        setIsSubmitting(true);
+        setErrorMessage('');
+    
+        try {
+    
+            const { data, error } = await supabase.functions.invoke(
+                'demo-login',
+                {
+                    body: {
+                        accountId: account.id
+                    }
+                }
+            );
+    
+            if (error) {
+                console.error('Function invocation error:', error);
+    
+                if (error.context) {
+                    try {
+                        const responseBody = await error.context.json();
+                        console.error('Function response:', responseBody);
+                    } catch {
+                        console.error('Could not read error response.');
+                    }
+                }
+    
+                throw new Error(
+                    error.message || 'Edge Function request failed'
+                );
+            }
+    
+            if (!data?.access_token || !data?.refresh_token) {
+                throw new Error(
+                    data?.error || 'Missing authentication tokens'
+                );
+            }
+    
+            const { error: sessionError } = await supabase.auth.setSession({
+                access_token: data.access_token,
+                refresh_token: data.refresh_token
+            });
+    
+            if (sessionError) {
+                console.error('Session error:', sessionError);
+                throw sessionError;
+            }
+    
+            navigate('/');
+    
+        } catch (error) {
+            console.error('Demo login failed:', error);
+    
+            setErrorMessage(
+                error.message || 'حدث خطأ أثناء تسجيل الدخول التجريبي'
+            );
+    
+        } finally {
+            setIsSubmitting(false);
+        }
+    };
+
+
     return (
-        <div className="sign-up-page">
+        loading ? <Loading/> : <div className="sign-up-page">
 
             <div className="sign-up-container login-container">
                 <div className="logo-container">
@@ -162,13 +254,106 @@ export default function Login() {
                     </button>
                 </form>
 
-                <div className="divider fade-in-item" style={{ '--delay': '0.55s' }}>
+                <div className="divider fade-in-item" style={{ '--delay': '0.65s' }}>
                     <span>أو</span>
                 </div>
 
-                <p className="login-link fade-in-item" style={{ '--delay': '0.65s' }}>
+                <p className="login-link fade-in-item" style={{ '--delay': '0.75s' }}>
                     ليس لديك حساب؟ <Link to="/sign-up">أنشئ حساباً جديداً</Link>
                 </p>
+
+                <div className="divider fade-in-item" style={{ '--delay': '0.85s' }}>
+                    <span>أو</span>
+                </div>
+
+                {demoAccounts.length > 0 && <button
+                    type="button"
+                    className="guest-login-btn fade-in-item"
+                    style={{ '--delay': '0.55s' }}
+                    onClick={() => {
+                        setShowDemoAccounts(prev => !prev);
+                        setSelectedDemoAccount(null);
+                    }}
+                    aria-expanded={showDemoAccounts}
+                    aria-controls="demo-accounts-list"
+                >
+                    <svg viewBox="0 0 24 24">
+                        <path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zm0 2c-3.33 0-10 1.67-10 5v3h20v-3c0-3.33-6.67-5-10-5z" />
+                    </svg>
+                
+                    <span>الدخول مباشرة الى مداد! لا تتعب نفسك في تسجيل الدخول</span>
+                
+                    <svg
+                        className={`guest-chevron ${showDemoAccounts ? 'rotated' : ''}`}
+                        viewBox="0 0 24 24"
+                    >
+                        <path d="m7 10 5 5 5-5" />
+                    </svg>
+                </button>}
+                
+                {/* الحسابات التجريبية */}
+                {showDemoAccounts && (
+                    <div
+                        className="demo-accounts-container"
+                        id="demo-accounts-list"
+                    >
+                        <div className="demo-accounts-header">
+                            <div>
+                                <h4>الحسابات التجريبية</h4>
+                                <p>اختر حساباً لاستكشاف منصة مداد.</p>
+                            </div>
+                
+                            <span className="demo-count">05 حسابات</span>
+                        </div>
+                
+                        <div className="demo-accounts-list">
+                            {demoAccounts.map((account) => (
+                                <button
+                                    type="button"
+                                    key={account.id}
+                                    className={`demo-account-item ${
+                                        selectedDemoAccount?.id === account.id ? 'selected' : ''
+                                    }`}
+                                    onClick={() => {
+                                        setSelectedDemoAccount(account);
+                                        handleDemoLogin(account);
+                                    }}
+                                >
+                                    <div className="demo-account-avatar">
+                                        <svg viewBox="0 0 24 24">
+                                            <path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zm0 2c-3.33 0-10 1.67-10 5v2h20v-2c0-3.33-6.67-5-10-5z" />
+                                        </svg>
+                                    </div>
+                
+                                    <div className="demo-account-info">
+                                        <span>{account.username}</span>
+                                        <small>حساب تجريبي</small>
+                                    </div>
+                
+                                    <div className="demo-account-check">
+                                        {selectedDemoAccount?.id === account.id ? (
+                                            <svg viewBox="0 0 24 24">
+                                                <path d="m5 12 4 4L19 6" />
+                                            </svg>
+                                        ) : (
+                                            <svg viewBox="0 0 24 24">
+                                                <path d="m9 18 6-6-6-6" />
+                                            </svg>
+                                        )}
+                                    </div>
+                                </button>
+                            ))}
+                        </div>
+                
+                        {selectedDemoAccount !== null && (
+                            <div className="demo-selection-message">
+                                تم اختيار {selectedDemoAccount.username}
+                                <span>سيتم تفعيل تسجيل الدخول التجريبي لاحقاً.</span>
+                            </div>
+                        )}
+                    </div>
+                )}
+
             </div>
         </div>
     );

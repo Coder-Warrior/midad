@@ -94,35 +94,123 @@
     line-height: 1.9;
 }
 
-.hero-stats {
-    display: flex;
-    align-items: center;
-    gap: 23px;
-    margin-top: 30px;
-}
 
-.hero-stats div:not(.stats-divider) {
+/* Hero Hadith */
+
+.hero-hadith {
+    position: relative;
+    width: 100%;
+    max-width: 650px;
+    margin: 35px auto 0;
+    padding: 28px 32px;
+
     display: flex;
     flex-direction: column;
-    gap: 3px;
+    align-items: center;
+    text-align: center;
+
+    background: linear-gradient(
+        145deg,
+        rgba(201, 164, 92, 0.09),
+        rgba(201, 164, 92, 0.025)
+    );
+
+    border: 1px solid rgba(201, 164, 92, 0.3);
+    border-radius: 18px;
+
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.08);
+
+    animation: hadithFadeIn 0.8s ease forwards;
 }
 
-.hero-stats strong {
+.hadith-decoration {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 13px;
+    margin-bottom: 13px;
+    color: #c9a45c;
+}
+
+.hadith-decoration span {
+    width: 35px;
+    height: 1px;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        #c9a45c
+    );
+}
+
+.hadith-decoration span:last-child {
+    transform: rotate(180deg);
+}
+
+.hadith-decoration i {
     font-size: 19px;
-    font-weight: 800;
-    color: #353047;
 }
 
-.hero-stats span {
-    font-size: 11px;
-    color: #88869a;
+.hadith-label {
+    color: #c9a45c;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    margin-bottom: 15px;
 }
 
-.stats-divider {
-    width: 1px;
-    height: 35px;
-    background: rgba(112, 97, 223, 0.2);
+.hadith-text {
+    margin: 0;
+    color: #d8bd83;
+    font-family: "Amiri", "Traditional Arabic", serif;
+    font-size: clamp(17px, 2.1vw, 23px);
+    font-weight: 600;
+    line-height: 2.1;
+    text-align: center;
 }
+
+.hadith-footer {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 18px;
+
+    color: #b99a5e;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.hadith-footer span {
+    width: 20px;
+    height: 1px;
+    background: rgba(201, 164, 92, 0.5);
+}
+
+@keyframes hadithFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Responsive */
+
+@media (max-width: 576px) {
+    .hero-hadith {
+        padding: 23px 17px;
+        margin-top: 25px;
+    }
+
+    .hadith-text {
+        font-size: 18px;
+        line-height: 2;
+    }
+}
+
 
 /* =========================
    HERO DECORATION

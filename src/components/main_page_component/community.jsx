@@ -51,25 +51,31 @@ export default function Community({ videos }) {
                         وتعلم من مجتمع يجمع صناع المعرفة.
                     </p>
 
-                    <div className="hero-stats">
-                        <div>
-                            <strong>+2.5K</strong>
-                            <span>Creator</span>
+                    <div className="hero-hadith" dir="rtl">
+                    
+                        <div className="hadith-decoration">
+                            <span></span>
+                            <i className="fa-solid fa-star-and-crescent"></i>
+                            <span></span>
                         </div>
-
-                        <div className="stats-divider"></div>
-
-                        <div>
-                            <strong>+12K</strong>
-                            <span>Videos</span>
+                    
+                        <span className="hadith-label">
+                            من هدي النبوة
+                        </span>
+                    
+                        <blockquote className="hadith-text">
+                            «إِذَا مَاتَ الْإِنْسَانُ انْقَطَعَ عَنْهُ عَمَلُهُ
+                            إِلَّا مِنْ ثَلَاثَةٍ: صَدَقَةٍ جَارِيَةٍ،
+                            أَوْ عِلْمٍ يُنْتَفَعُ بِهِ،
+                            أَوْ وَلَدٍ صَالِحٍ يَدْعُو لَهُ».
+                        </blockquote>
+                    
+                        <div className="hadith-footer">
+                            <span></span>
+                            رواه مسلم
+                            <span></span>
                         </div>
-
-                        <div className="stats-divider"></div>
-
-                        <div>
-                            <strong>+8K</strong>
-                            <span>Members</span>
-                        </div>
+                    
                     </div>
                 </div>
 

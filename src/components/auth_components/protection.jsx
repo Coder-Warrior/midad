@@ -17,6 +17,15 @@ export default function ProtectedComponent() {
 
     const location = useLocation();
 
+    const updateProfileData = (updatedData) => {
+    if (!updatedData) return;
+
+    setUserData(updatedData);
+
+    setAvatarUrl(
+        updatedData.avatar_url || "../imgs/midad_avatar.jpg"
+    );
+};
 
     // استعادة الجلسة ومتابعة تغييرات Authentication
     useEffect(() => {
@@ -402,8 +411,8 @@ export default function ProtectedComponent() {
             email: session.user.email,
             avatar_url,
             bio: userData.bio,
-
-            onlineUsers
+            onlineUsers,
+            updateProfileData
 
         }} />
 

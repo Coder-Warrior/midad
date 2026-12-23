@@ -26,7 +26,8 @@ export default function Profile() {
     username,
     email,
     avatar_url,
-    bio
+    bio,
+    updateProfileData
   } = useOutletContext();
 
   const editFormRef = useRef(null);
@@ -208,10 +209,16 @@ export default function Profile() {
         }
       }
 
-      // Update local profile data
-      setCurrentUsername(newUsername.trim());
-      setCurrentBio(newBio.trim());
-      setCurrentAvatar(updatedAvatarUrl);
+     // Update local profile data
+     setCurrentUsername(newUsername.trim());
+     setCurrentBio(newBio.trim());
+     setCurrentAvatar(updatedAvatarUrl);
+     
+     setNewUsername(newUsername.trim());
+     setNewBio(newBio.trim());
+     
+     // Update parent profile state
+     updateProfileData(data);
 
       // Reset image selection
       setPictureFile(null);
